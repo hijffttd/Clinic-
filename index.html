@@ -1,0 +1,2591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>HealthCare Clinic</title>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+<style>
+:root{
+  --p:#1565C0;--pl:#1E88E5;--pll:#42A5F5;--pd:#0D47A1;
+  --s:#00897B;--sl:#26A69A;--acc:#FF8F00;
+  --bg:#EEF3FF;--bg2:#E4ECFA;--card:#FFFFFF;
+  --txt:#1A2340;--txt2:#3D4F70;--muted:#7A8AAA;--bdr:#D8E3F5;
+  --sh:0 2px 12px rgba(21,101,192,.10);
+  --shm:0 6px 28px rgba(21,101,192,.16);
+  --shl:0 12px 48px rgba(21,101,192,.22);
+  --r:18px;--rs:12px;
+  --sp:cubic-bezier(.34,1.56,.64,1);--ez:cubic-bezier(.4,0,.2,1);--t:.28s;
+}
+body.dark{
+  --bg:#0B1120;--bg2:#111927;--card:#192033;--txt:#E6EDF8;
+  --txt2:#A8B8D0;--muted:#6A7A99;--bdr:#263050;
+  --sh:0 2px 12px rgba(0,0,0,.35);--shm:0 6px 28px rgba(0,0,0,.45);--shl:0 12px 48px rgba(0,0,0,.55);
+}
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:'Poppins',-apple-system,sans-serif;background:var(--bg);color:var(--txt);
+  min-height:100vh;overflow-x:hidden;transition:background var(--t),color var(--t)}
+a{text-decoration:none}img{max-width:100%;display:block}
+button{cursor:pointer;font-family:inherit}input,textarea,select{font-family:inherit}
+::-webkit-scrollbar{width:4px;height:4px}
+::-webkit-scrollbar-track{background:transparent}
+::-webkit-scrollbar-thumb{background:var(--pll);border-radius:4px}
+
+/* HEADER */
+.hdr{position:fixed;top:0;left:0;right:0;height:60px;
+  background:linear-gradient(135deg,var(--pd),var(--p) 55%,var(--pl));
+  z-index:300;box-shadow:0 2px 20px rgba(13,71,161,.35)}
+.hdr::after{content:'';position:absolute;bottom:0;left:0;right:0;height:3px;
+  background:linear-gradient(90deg,var(--s),var(--pll),var(--sl))}
+.hdr-in{display:flex;align-items:center;justify-content:space-between;
+  height:100%;padding:0 14px;max-width:960px;margin:0 auto}
+.brand{display:flex;align-items:center;gap:10px}
+.brand-ico{width:38px;height:38px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:2px solid rgba(255,255,255,.3);
+  display:flex;align-items:center;justify-content:center;
+  font-size:17px;color:#fff;overflow:hidden;flex-shrink:0}
+.brand-ico img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.brand-name{font-size:1rem;font-weight:700;color:#fff;letter-spacing:.01em}
+.hdr-btns{display:flex;gap:6px}
+.hbtn{width:36px;height:36px;border-radius:50%;
+  background:rgba(255,255,255,.15);border:1.5px solid rgba(255,255,255,.2);
+  color:#fff;display:flex;align-items:center;justify-content:center;
+  font-size:14px;transition:background var(--t),transform .15s}
+.hbtn:hover{background:rgba(255,255,255,.28)}
+.hbtn:active{transform:scale(.88)}
+.hbtn-ai{
+  background:linear-gradient(135deg,rgba(106,17,203,.7),rgba(37,117,252,.7));
+  border:1.5px solid rgba(200,160,255,.5);
+  font-size:18px;
+  box-shadow:0 0 0 0 rgba(106,17,203,.6);
+  animation:hbtn-ai-glow 2.2s ease-in-out infinite;
+  position:relative;overflow:visible;
+}
+.hbtn-ai:hover{background:linear-gradient(135deg,rgba(106,17,203,.9),rgba(37,117,252,.9));}
+@keyframes hbtn-ai-glow{
+  0%,100%{box-shadow:0 0 6px 2px rgba(106,17,203,.5),0 0 0 0 rgba(106,17,203,.3)}
+  50%{box-shadow:0 0 14px 4px rgba(106,17,203,.8),0 0 0 6px rgba(106,17,203,.0)}
+}
+
+/* BOTTOM NAV */
+.bnav{position:fixed;bottom:0;left:0;right:0;height:64px;
+  background:var(--card);border-top:1px solid var(--bdr);
+  display:flex;z-index:300;box-shadow:0 -4px 20px rgba(0,0,0,.07);
+  transition:background var(--t),border-color var(--t);
+  padding-bottom:env(safe-area-inset-bottom,0)}
+.ni{flex:1;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;gap:2px;border:none;background:transparent;
+  color:var(--muted);font-size:.58rem;font-weight:600;letter-spacing:.04em;
+  transition:color var(--t);padding:6px 2px 2px;position:relative;overflow:hidden}
+.ni i{font-size:21px;transition:transform var(--t) var(--sp),color var(--t);display:block}
+.ni.on{color:var(--p)}
+.ni.on i{transform:translateY(-2px) scale(1.12)}
+.ni::before{content:'';position:absolute;top:0;left:50%;transform:translateX(-50%);
+  width:0;height:3px;background:var(--p);border-radius:0 0 4px 4px;
+  transition:width var(--t) var(--sp)}
+.ni.on::before{width:30px}
+
+/* SCROLL */
+.scroll{padding-top:60px;padding-bottom:64px;min-height:100vh}
+
+/* VIEW */
+.view{display:none;animation:vIn .35s var(--ez) both}
+.view.on{display:block}
+@keyframes vIn{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+
+/* HERO */
+.hero{background:linear-gradient(155deg,var(--pd) 0%,var(--p) 42%,var(--s) 100%);
+  padding:34px 18px 52px;text-align:center;position:relative;overflow:hidden}
+.hero::before{content:'';position:absolute;inset:0;
+  background:radial-gradient(ellipse at 20% 60%,rgba(255,255,255,.06) 0%,transparent 55%),
+             radial-gradient(ellipse at 80% 10%,rgba(255,255,255,.04) 0%,transparent 45%)}
+.hero::after{content:'';position:absolute;bottom:-1px;left:0;right:0;
+  height:38px;background:var(--bg);clip-path:ellipse(55% 100% at 50% 100%)}
+.hero-logo{width:84px;height:84px;border-radius:50%;
+  background:rgba(255,255,255,.18);border:3px solid rgba(255,255,255,.32);
+  display:flex;align-items:center;justify-content:center;
+  font-size:40px;color:#fff;margin:0 auto 14px;overflow:hidden;
+  animation:popIn .6s var(--sp) both;transition:transform var(--t) var(--sp)}
+.hero-logo:hover{transform:scale(1.06) rotate(4deg)}
+.hero-logo img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+@keyframes popIn{from{transform:scale(.4) rotate(-20deg);opacity:0}
+  60%{transform:scale(1.08) rotate(3deg)}to{transform:scale(1);opacity:1}}
+.hero h1{font-size:1.7rem;font-weight:800;color:#fff;letter-spacing:-.02em;margin-bottom:6px;
+  animation:su .5s var(--ez) .1s both;text-shadow:0 2px 10px rgba(0,0,0,.2)}
+.hero-tag{color:rgba(255,255,255,.88);font-size:.88rem;max-width:300px;margin:0 auto 20px;
+  animation:su .5s var(--ez) .15s both}
+.stats{display:flex;gap:10px;justify-content:center;animation:su .5s var(--ez) .2s both}
+.spill{background:rgba(255,255,255,.15);backdrop-filter:blur(8px);
+  border:1px solid rgba(255,255,255,.2);border-radius:50px;
+  padding:7px 16px;font-size:.78rem;font-weight:600;color:#fff;
+  display:flex;align-items:center;gap:6px;
+  transition:background var(--t),transform var(--t) var(--sp)}
+.spill:hover{background:rgba(255,255,255,.24);transform:translateY(-2px)}
+@keyframes su{from{opacity:0;transform:translateY(18px)}to{opacity:1;transform:none}}
+
+/* CONTENT */
+.ctn{max-width:960px;margin:0 auto;padding:0 13px}
+.sec{margin:22px 0}
+.sec-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:13px}
+.sec-title{display:flex;align-items:center;gap:9px;font-size:.97rem;font-weight:700;color:var(--txt)}
+.sico{width:30px;height:30px;border-radius:9px;
+  background:linear-gradient(135deg,var(--p),var(--pl));
+  display:flex;align-items:center;justify-content:center;
+  font-size:13px;color:#fff;box-shadow:0 3px 10px rgba(21,101,192,.28);flex-shrink:0}
+.sico.g{background:linear-gradient(135deg,var(--s),var(--sl));box-shadow:0 3px 10px rgba(0,137,123,.28)}
+.sico.o{background:linear-gradient(135deg,var(--acc),#FFB300);box-shadow:0 3px 10px rgba(255,143,0,.28)}
+
+/* CARD */
+.card{background:var(--card);border-radius:var(--r);border:1px solid var(--bdr);
+  box-shadow:var(--sh);
+  transition:box-shadow var(--t),transform var(--t) var(--sp),background var(--t),border-color var(--t)}
+.card:hover{box-shadow:var(--shm)}
+
+/* DOCTOR */
+.doc-row{display:flex;gap:14px;align-items:flex-start;padding:18px}
+.doc-av{width:78px;height:78px;border-radius:50%;flex-shrink:0;overflow:hidden;
+  background:linear-gradient(135deg,var(--pl),var(--s));
+  border:3px solid var(--bdr);box-shadow:var(--sh);
+  display:flex;align-items:center;justify-content:center;font-size:34px;color:#fff}
+.doc-av img{width:100%;height:100%;object-fit:cover;border-radius:50%}
+.doc-info{flex:1}
+.doc-nm{font-size:1.02rem;font-weight:800;margin-bottom:2px}
+.doc-q{color:var(--p);font-size:.78rem;font-weight:600;margin-bottom:1px}
+.doc-sp{color:var(--muted);font-size:.76rem;margin-bottom:9px}
+.timing{display:inline-flex;align-items:center;gap:5px;
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:8px;
+  padding:5px 11px;font-size:.73rem;color:var(--txt2);transition:background var(--t)}
+.timing i{color:var(--s);font-size:12px}
+
+/* SERVICES */
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:9px}
+@media(min-width:420px){.svc-grid{grid-template-columns:repeat(4,1fr)}}
+@media(min-width:600px){.svc-grid{grid-template-columns:repeat(5,1fr)}}
+.svc-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);
+  padding:13px 7px;text-align:center;box-shadow:var(--sh);transition:all var(--t) var(--sp)}
+.svc-card:hover{background:linear-gradient(135deg,var(--p),var(--pl));
+  border-color:transparent;transform:translateY(-4px);box-shadow:var(--shm)}
+.svc-card:hover .sv-ico{background:rgba(255,255,255,.2);color:#fff}
+.svc-card:hover .sv-nm{color:#fff}
+.sv-ico{width:46px;height:46px;border-radius:50%;background:rgba(21,101,192,.08);
+  display:flex;align-items:center;justify-content:center;
+  font-size:19px;color:var(--p);margin:0 auto 7px;transition:all var(--t)}
+.sv-nm{font-size:.7rem;font-weight:600;color:var(--txt2);line-height:1.3;transition:color var(--t)}
+
+/* MEDICINES */
+.med-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:11px}
+@media(min-width:460px){.med-grid{grid-template-columns:repeat(3,1fr)}}
+@media(min-width:680px){.med-grid{grid-template-columns:repeat(4,1fr)}}
+.med-card{background:var(--card);border:1px solid var(--bdr);border-radius:var(--r);
+  overflow:hidden;box-shadow:var(--sh);transition:all var(--t) var(--sp)}
+.med-card:hover{transform:translateY(-4px);box-shadow:var(--shl)}
+.med-img{height:108px;background:linear-gradient(135deg,rgba(21,101,192,.06),rgba(0,137,123,.06));
+  display:flex;align-items:center;justify-content:center;overflow:hidden}
+.med-img img{width:100%;height:100%;object-fit:cover}
+.med-img i{font-size:42px;color:var(--pll);opacity:.6}
+.med-body{padding:11px}
+.med-nm{font-weight:700;font-size:.81rem;margin-bottom:2px;line-height:1.3}
+.med-pr{color:var(--s);font-weight:800;font-size:.88rem;margin-bottom:5px}
+.med-en{font-size:.68rem;color:var(--muted);margin-bottom:2px;line-height:1.4}
+.med-hi{font-size:.68rem;color:var(--muted);font-style:italic;line-height:1.4}
+
+/* FORM */
+.fg{display:flex;flex-direction:column;gap:4px}
+.fg label{font-size:.74rem;font-weight:600;color:var(--muted);text-transform:uppercase;letter-spacing:.05em}
+.fc{background:var(--bg2);border:1.5px solid var(--bdr);border-radius:var(--rs);
+  padding:10px 13px;font-size:.87rem;color:var(--txt);outline:none;width:100%;
+  transition:border-color var(--t),box-shadow var(--t),background var(--t)}
+.fc:focus{border-color:var(--p);box-shadow:0 0 0 4px rgba(21,101,192,.1);background:var(--card)}
+.fc:hover:not(:focus){border-color:var(--pll)}
+textarea.fc{resize:vertical;min-height:76px}
+select.fc{appearance:none;
+  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231565C0' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 12px center;padding-right:34px}
+.frow{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+.fstack{display:flex;flex-direction:column;gap:12px}
+
+/* =============================================
+   IMAGE UPLOAD COMPONENT
+   ============================================= */
+.img-upload-wrap{display:flex;flex-direction:column;gap:6px}
+.img-upload-wrap label.lbl{font-size:.74rem;font-weight:600;color:var(--muted);
+  text-transform:uppercase;letter-spacing:.05em}
+
+.img-upload-box{
+  position:relative;
+  border:2px dashed var(--bdr);
+  border-radius:var(--rs);
+  background:var(--bg2);
+  cursor:pointer;
+  overflow:hidden;
+  transition:border-color var(--t),background var(--t);
+  min-height:120px;
+  display:flex;align-items:center;justify-content:center;
+}
+.img-upload-box:hover{border-color:var(--p);background:rgba(21,101,192,.04)}
+.img-upload-box input[type=file]{
+  position:absolute;inset:0;opacity:0;cursor:pointer;width:100%;height:100%;z-index:2}
+.img-upload-placeholder{
+  display:flex;flex-direction:column;align-items:center;gap:7px;
+  pointer-events:none;padding:16px;text-align:center}
+.img-upload-placeholder i{font-size:28px;color:var(--p);opacity:.6}
+.img-upload-placeholder .upl-title{font-size:.8rem;font-weight:600;color:var(--txt2)}
+.img-upload-placeholder .upl-sub{font-size:.68rem;color:var(--muted)}
+
+/* preview shown inside the box */
+.img-preview-inside{
+  width:100%;height:100%;object-fit:cover;
+  position:absolute;inset:0;z-index:1;
+  border-radius:calc(var(--rs) - 2px);
+  display:none;
+}
+/* overlay when image selected */
+.img-change-overlay{
+  position:absolute;inset:0;z-index:3;
+  background:rgba(0,0,0,.45);
+  display:none;align-items:center;justify-content:center;gap:8px;
+  border-radius:calc(var(--rs) - 2px);
+}
+.img-upload-box.has-img .img-change-overlay{display:flex}
+.img-upload-box.has-img .img-upload-placeholder{display:none}
+.img-upload-box.has-img .img-preview-inside{display:block}
+.img-change-overlay button{
+  background:rgba(255,255,255,.92);border:none;border-radius:50px;
+  padding:6px 14px;font-size:.73rem;font-weight:700;color:var(--txt);
+  display:flex;align-items:center;gap:5px;transition:all .2s}
+.img-change-overlay button:hover{background:#fff}
+.img-change-overlay .del-btn{background:rgba(211,47,47,.85);color:#fff}
+.img-change-overlay .del-btn:hover{background:#D32F2F}
+
+/* small round version for doctor/logo */
+.img-upload-box.round{
+  min-height:0;width:90px;height:90px;border-radius:50%;flex-shrink:0}
+.img-upload-box.round .img-upload-placeholder{padding:8px}
+.img-upload-box.round .img-upload-placeholder i{font-size:22px}
+.img-upload-box.round .img-upload-placeholder .upl-title{font-size:.65rem}
+.img-upload-box.round .img-upload-placeholder .upl-sub{display:none}
+.img-upload-box.round .img-preview-inside{border-radius:50%}
+.img-upload-box.round .img-change-overlay{border-radius:50%;flex-direction:column;gap:4px}
+.img-upload-box.round .img-change-overlay button{padding:4px 10px;font-size:.65rem}
+
+/* row layout for round uploads */
+.img-upload-row{display:flex;align-items:center;gap:14px}
+.img-upload-row .img-upload-box.round{flex-shrink:0}
+.img-upload-row .img-upload-fields{flex:1;display:flex;flex-direction:column;gap:10px}
+
+/* BUTTONS */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:7px;
+  padding:12px 22px;border-radius:50px;font-weight:600;font-size:.86rem;
+  border:none;transition:all var(--t) var(--sp);position:relative;overflow:hidden}
+.btn:active{transform:scale(.94)!important}
+.btn-p{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff;
+  box-shadow:0 4px 18px rgba(21,101,192,.32)}
+.btn-p:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(21,101,192,.42)}
+.btn-s{background:linear-gradient(135deg,var(--s),var(--sl));color:#fff;
+  box-shadow:0 4px 18px rgba(0,137,123,.28)}
+.btn-s:hover{transform:translateY(-2px);box-shadow:0 6px 26px rgba(0,137,123,.38)}
+.btn-out{background:transparent;border:2px solid var(--p);color:var(--p)}
+.btn-out:hover{background:var(--p);color:#fff}
+.btn-gh{background:var(--bg2);border:1px solid var(--bdr);color:var(--txt)}
+.btn-gh:hover{background:var(--bdr)}
+.btn-d{background:linear-gradient(135deg,#D32F2F,#EF5350);color:#fff;
+  box-shadow:0 4px 14px rgba(211,47,47,.28)}
+.btn-d:hover{transform:translateY(-2px)}
+.btn-sm{padding:7px 14px;font-size:.77rem}
+.btn-xs{padding:4px 11px;font-size:.7rem}
+.btn-full{width:100%}
+
+/* CONTACT */
+.ct-list{display:flex;flex-direction:column;gap:9px}
+.ct-item{display:flex;align-items:center;gap:13px;
+  background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);
+  padding:13px 14px;box-shadow:var(--sh);
+  transition:box-shadow var(--t),transform var(--t) var(--sp),background var(--t)}
+.ct-item:hover{box-shadow:var(--shm);transform:translateX(3px)}
+.ct-ico{width:42px;height:42px;border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;font-size:17px}
+.ct-ico.b{background:rgba(21,101,192,.1);color:var(--p)}
+.ct-ico.g{background:rgba(0,137,123,.1);color:var(--s)}
+.ct-ico.o{background:rgba(255,143,0,.1);color:var(--acc)}
+.ct-ico.pk{background:rgba(233,30,99,.1);color:#E91E63}
+.ct-lbl{font-size:.67rem;color:var(--muted);font-weight:500;text-transform:uppercase;letter-spacing:.05em;margin-bottom:1px}
+.ct-val{font-size:.86rem;font-weight:600;color:var(--txt)}
+.ct-acts{margin-left:auto;display:flex;gap:6px;flex-shrink:0}
+
+/* OVERLAY */
+.ov{position:fixed;inset:0;background:rgba(0,8,25,.65);
+  backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px);
+  z-index:500;display:flex;align-items:center;justify-content:center;
+  padding:14px;opacity:0;pointer-events:none;transition:opacity .26s var(--ez)}
+.ov.on{opacity:1;pointer-events:all}
+.modal{background:var(--card);border-radius:22px;padding:22px;
+  width:100%;max-width:430px;max-height:90vh;overflow-y:auto;
+  border:1px solid var(--bdr);box-shadow:var(--shl);
+  transform:translateY(28px) scale(.96);
+  transition:transform .3s var(--sp),background var(--t),border-color var(--t)}
+.ov.on .modal{transform:none}
+.modal-hd{display:flex;align-items:center;justify-content:space-between;margin-bottom:18px}
+.modal-title{font-size:1rem;font-weight:800}
+.mcls{width:30px;height:30px;border-radius:50%;background:var(--bg2);
+  border:1px solid var(--bdr);color:var(--muted);
+  display:flex;align-items:center;justify-content:center;font-size:13px;transition:all var(--t)}
+.mcls:hover{background:var(--bdr);color:var(--txt);transform:rotate(90deg)}
+
+/* WELCOME */
+.w-hero{text-align:center;padding:12px 0 22px}
+.w-emo{font-size:60px;display:block;margin-bottom:10px;animation:popIn .7s var(--sp) both}
+.w-title{font-size:1.3rem;font-weight:900;margin-bottom:5px}
+.w-sub{color:var(--muted);font-size:.83rem}
+
+/* ADMIN */
+.adm-wrap{max-width:960px;margin:0 auto;padding:0 13px}
+.adm-top{display:flex;align-items:center;justify-content:space-between;padding:16px 0 14px}
+.adm-title{font-size:1.05rem;font-weight:800}
+.tab-bar{display:flex;gap:6px;overflow-x:auto;padding-bottom:2px;margin-bottom:16px;scrollbar-width:none}
+.tab-bar::-webkit-scrollbar{display:none}
+.tb{white-space:nowrap;padding:7px 15px;border-radius:50px;
+  border:1.5px solid var(--bdr);background:var(--card);color:var(--muted);
+  font-weight:600;font-size:.77rem;transition:all var(--t) var(--sp)}
+.tb:hover{border-color:var(--pll);color:var(--p)}
+.tb.on{background:var(--p);border-color:var(--p);color:#fff;box-shadow:0 4px 14px rgba(21,101,192,.3)}
+.atab{display:none}
+.atab.on{display:block;animation:vIn .3s var(--ez) both}
+
+/* ADMIN LIST */
+.alist{display:flex;flex-direction:column;gap:7px}
+.ali{display:flex;align-items:center;gap:9px;
+  background:var(--bg2);border:1px solid var(--bdr);border-radius:var(--rs);
+  padding:9px 13px;transition:background var(--t),box-shadow var(--t)}
+.ali:hover{background:var(--card);box-shadow:var(--sh)}
+.ali-ico{width:20px;text-align:center;color:var(--p);font-size:14px;flex-shrink:0}
+.ali-nm{flex:1;font-size:.83rem;font-weight:500}
+.ali-badge{background:rgba(0,137,123,.1);color:var(--s);border-radius:50px;
+  padding:2px 9px;font-size:.7rem;font-weight:700;flex-shrink:0}
+
+/* APPT LIST */
+.al{display:flex;flex-direction:column;gap:9px}
+.ac{background:var(--card);border:1px solid var(--bdr);border-radius:var(--rs);
+  padding:13px 15px;border-left:4px solid var(--p);transition:all var(--t) var(--sp)}
+.ac:hover{box-shadow:var(--shm);transform:translateX(3px)}
+.ac-nm{font-size:.9rem;font-weight:700;margin-bottom:3px;
+  display:flex;align-items:center;gap:7px;flex-wrap:wrap}
+.ac-meta{font-size:.74rem;color:var(--muted);display:flex;flex-wrap:wrap;gap:9px;margin-bottom:5px}
+.ac-meta span{display:flex;align-items:center;gap:3px}
+.ac-meta i{color:var(--p);font-size:11px}
+.ac-prob{font-size:.76rem;color:var(--txt2);padding:7px;
+  background:var(--bg2);border-radius:7px;margin-bottom:7px;line-height:1.4}
+.ac-ft{display:flex;align-items:center;justify-content:space-between}
+
+/* SETTINGS */
+.sg-title{font-size:.69rem;font-weight:700;color:var(--muted);text-transform:uppercase;
+  letter-spacing:.08em;margin-bottom:9px;padding-bottom:5px;border-bottom:1px solid var(--bdr)}
+.srow{display:flex;align-items:center;justify-content:space-between;
+  padding:11px 0;border-bottom:1px solid var(--bdr)}
+.srow:last-child{border-bottom:none}
+.s-lbl{font-size:.86rem;font-weight:500}
+.s-desc{font-size:.7rem;color:var(--muted);margin-top:1px}
+.tog{position:relative;width:46px;height:25px;flex-shrink:0}
+.tog input{opacity:0;width:0;height:0}
+.tog-tr{position:absolute;inset:0;background:var(--bdr);border-radius:25px;
+  cursor:pointer;transition:background var(--t)}
+.tog-tr::before{content:'';position:absolute;width:19px;height:19px;left:3px;top:3px;
+  background:#fff;border-radius:50%;box-shadow:0 2px 5px rgba(0,0,0,.2);
+  transition:transform var(--t) var(--sp)}
+.tog input:checked+.tog-tr{background:var(--p)}
+.tog input:checked+.tog-tr::before{transform:translateX(21px)}
+
+/* BADGE */
+.badge{display:inline-flex;align-items:center;gap:3px;
+  padding:2px 9px;border-radius:50px;font-size:.7rem;font-weight:700}
+.bd-b{background:rgba(21,101,192,.1);color:var(--p)}
+.bd-g{background:rgba(0,137,123,.1);color:var(--s)}
+.bd-o{background:rgba(255,143,0,.1);color:var(--acc)}
+.div{height:1px;background:var(--bdr);margin:16px 0}
+
+/* EMPTY */
+.empty{text-align:center;padding:32px 16px;color:var(--muted)}
+.empty i{font-size:36px;opacity:.32;margin-bottom:9px;display:block}
+.empty p{font-size:.82rem}
+
+/* TOAST */
+.toast{position:fixed;bottom:74px;left:50%;
+  transform:translateX(-50%) translateY(10px);
+  background:var(--txt);color:var(--bg);
+  padding:10px 20px;border-radius:50px;font-size:.82rem;font-weight:600;
+  z-index:9999;opacity:0;pointer-events:none;
+  transition:all .28s var(--sp);white-space:nowrap;box-shadow:var(--shm);
+  max-width:calc(100vw - 28px);text-align:center}
+.toast.on{opacity:1;transform:translateX(-50%) translateY(0)}
+.toast.ok{background:linear-gradient(135deg,var(--s),var(--sl));color:#fff}
+.toast.err{background:linear-gradient(135deg,#C62828,#EF5350);color:#fff}
+.toast.inf{background:linear-gradient(135deg,var(--p),var(--pl));color:#fff}
+
+/* STAGGER */
+.stg>*{animation:su .4s var(--ez) both}
+.stg>*:nth-child(1){animation-delay:.04s}.stg>*:nth-child(2){animation-delay:.08s}
+.stg>*:nth-child(3){animation-delay:.12s}.stg>*:nth-child(4){animation-delay:.16s}
+.stg>*:nth-child(5){animation-delay:.20s}.stg>*:nth-child(6){animation-delay:.24s}
+.stg>*:nth-child(7){animation-delay:.28s}.stg>*:nth-child(8){animation-delay:.32s}
+
+/* loading spinner */
+.spin{display:inline-block;width:16px;height:16px;
+  border:2px solid rgba(255,255,255,.3);border-top-color:#fff;
+  border-radius:50%;animation:spin .7s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+@media(max-width:370px){.frow{grid-template-columns:1fr}.hero h1{font-size:1.4rem}}
+
+/* LOADING SCREEN */
+#appLoading{
+  position:fixed;inset:0;background:linear-gradient(135deg,var(--pd),var(--p));
+  z-index:9999;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:16px;
+  transition:opacity .4s ease;
+}
+#appLoading.hide{opacity:0;pointer-events:none}
+.ld-icon{font-size:60px;animation:popIn .6s var(--sp) both}
+.ld-txt{color:#fff;font-size:1rem;font-weight:700;letter-spacing:.02em}
+.ld-bar{width:180px;height:4px;background:rgba(255,255,255,.25);border-radius:4px;overflow:hidden}
+.ld-fill{height:100%;background:#fff;border-radius:4px;width:0%;transition:width .4s ease;animation:ldAnim 2s ease-in-out forwards}
+@keyframes ldAnim{0%{width:0%}40%{width:55%}80%{width:85%}100%{width:100%}}
+</style>
+</head>
+<body>
+
+<!-- LOADING SCREEN -->
+<div id="appLoading">
+  <div class="ld-icon">🏥</div>
+  <div class="ld-txt">Loading Clinic Data...</div>
+  <div class="ld-bar"><div class="ld-fill"></div></div>
+</div>
+
+<!-- HEADER -->
+<header class="hdr">
+  <div class="hdr-in">
+    <div class="brand">
+      <div class="brand-ico" id="hdrLogo"><i class="fa-solid fa-hospital-user"></i></div>
+      <span class="brand-name" id="hdrName">HealthCare Clinic</span>
+    </div>
+    <div class="hdr-btns">
+      <button class="hbtn hbtn-ai" onclick="openSanjivni()" title="Sanjivni AI">
+        🔮
+      </button>
+      <button class="hbtn" onclick="toggleDark()" title="Toggle Theme">
+        <i class="fa-solid fa-moon" id="darkIco"></i>
+      </button>
+      <button class="hbtn" onclick="openAdminLogin()" title="Admin">
+        <i class="fa-solid fa-gear"></i>
+      </button>
+    </div>
+  </div>
+</header>
+
+<!-- BOTTOM NAV -->
+<nav class="bnav" id="bnav">
+  <button class="ni on" data-t="home" onclick="goTab('home',this)">
+    <i class="fa-solid fa-house"></i><span>Home</span>
+  </button>
+  <button class="ni" data-t="meds" onclick="goTab('meds',this)">
+    <i class="fa-solid fa-pills"></i><span>Medicines</span>
+  </button>
+  <button class="ni" data-t="appt" onclick="goTab('appt',this)">
+    <i class="fa-solid fa-calendar-plus"></i><span>Book</span>
+  </button>
+  <button class="ni" data-t="contact" onclick="goTab('contact',this)">
+    <i class="fa-solid fa-phone-flip"></i><span>Contact</span>
+  </button>
+</nav>
+
+<!-- ===== OVERLAYS ===== -->
+
+<!-- WELCOME -->
+<div class="ov" id="ov-welcome">
+  <div class="modal" style="max-width:370px">
+    <div class="w-hero">
+      <span class="w-emo">🏥</span>
+      <div class="w-title">Welcome!</div>
+      <div class="w-sub">Apni details enter karein</div>
+    </div>
+    <div class="fstack">
+      <div class="fg"><label>Aapka Naam</label>
+        <input class="fc" id="wName" type="text" placeholder="Poora naam likhein" autocomplete="name"></div>
+      <div class="fg"><label>Mobile Number</label>
+        <input class="fc" id="wPhone" type="tel" placeholder="e.g. 9876543210" maxlength="15"
+          onkeydown="if(event.key==='Enter')doSaveUser()"></div>
+      <button class="btn btn-p btn-full" onclick="doSaveUser()">
+        <i class="fa-solid fa-arrow-right"></i> Continue
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ADMIN LOGIN -->
+<div class="ov" id="ov-adminlogin">
+  <div class="modal" style="max-width:340px">
+    <div class="modal-hd">
+      <div class="modal-title"><i class="fa-solid fa-lock" style="color:var(--p);margin-right:7px"></i>Admin Access</div>
+      <button class="mcls" onclick="closeOv('ov-adminlogin')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="fg" style="margin-bottom:14px"><label>Admin Code</label>
+      <input class="fc" id="adminCodeIn" type="password" placeholder="Secret code daalen"
+        onkeydown="if(event.key==='Enter')doVerifyAdmin()"></div>
+    <button class="btn btn-p btn-full" onclick="doVerifyAdmin()">
+      <i class="fa-solid fa-unlock"></i> Access Admin Panel
+    </button>
+  </div>
+</div>
+
+<!-- APPT CONFIRM -->
+<div class="ov" id="ov-apptok">
+  <div class="modal" style="max-width:340px;text-align:center">
+    <div style="font-size:58px;margin-bottom:12px;animation:popIn .6s var(--sp) both">✅</div>
+    <div style="font-size:1.1rem;font-weight:800;margin-bottom:7px">Appointment Booked!</div>
+    <p style="color:var(--muted);font-size:.83rem;margin-bottom:18px;line-height:1.5">
+      Aapki appointment request aa gayi hai.<br>Hum jald hi aapse contact karenge.
+    </p>
+    <button class="btn btn-p" onclick="closeOv('ov-apptok')">
+      <i class="fa-solid fa-check"></i> Done!
+    </button>
+  </div>
+</div>
+
+<!-- ADD SERVICE -->
+<div class="ov" id="ov-addsvc">
+  <div class="modal" style="max-width:370px">
+    <div class="modal-hd">
+      <div class="modal-title">Naya Service Add Karein</div>
+      <button class="mcls" onclick="closeOv('ov-addsvc')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="fstack">
+      <div class="fg"><label>Service Ka Naam</label>
+        <input class="fc" id="svcNm" placeholder="e.g. Blood Test"></div>
+      <div class="fg"><label>FontAwesome Icon Class</label>
+        <input class="fc" id="svcIco" placeholder="e.g. fa-heartbeat">
+        <small style="color:var(--muted);font-size:.67rem;margin-top:2px">
+          Icons browse karein: fontawesome.com/icons — sirf class name likhein jaise fa-stethoscope
+        </small>
+      </div>
+      <button class="btn btn-s btn-full" onclick="doAddSvc()">
+        <i class="fa-solid fa-plus"></i> Add Service
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- ADD MEDICINE -->
+<div class="ov" id="ov-addmed">
+  <div class="modal">
+    <div class="modal-hd">
+      <div class="modal-title">Naya Medicine Add Karein</div>
+      <button class="mcls" onclick="closeOv('ov-addmed')"><i class="fa-solid fa-xmark"></i></button>
+    </div>
+    <div class="fstack">
+      <!-- IMAGE UPLOAD for medicine -->
+      <div class="img-upload-wrap">
+        <label class="lbl">Medicine ki Photo (Gallery se)</label>
+        <div class="img-upload-box" id="medImgBox" onclick="triggerFileInput('medImgFile')">
+          <input type="file" id="medImgFile" accept="image/*" capture="environment"
+            onchange="handleImgUpload('medImgFile','medImgBox','medImgData')"
+            onclick="event.stopPropagation()">
+          <img class="img-preview-inside" id="medImgPreview" src="" alt="preview">
+          <div class="img-upload-placeholder">
+            <i class="fa-solid fa-camera"></i>
+            <div class="upl-title">Gallery se Photo Choose Karein</div>
+            <div class="upl-sub">ya Camera se kheench saktein hain</div>
+          </div>
+          <div class="img-change-overlay">
+            <button onclick="event.stopPropagation();triggerFileInput('medImgFile')">
+              <i class="fa-solid fa-camera"></i> Change
+            </button>
+            <button class="del-btn" onclick="event.stopPropagation();clearImg('medImgBox','medImgPreview','medImgData')">
+              <i class="fa-solid fa-trash"></i> Remove
+            </button>
+          </div>
+        </div>
+        <input type="hidden" id="medImgData" value="">
+      </div>
+
+      <div class="frow">
+        <div class="fg"><label>Medicine Ka Naam</label>
+          <input class="fc" id="mNm" placeholder="e.g. Paracetamol 500mg"></div>
+        <div class="fg"><label>Price (₹)</label>
+          <input class="fc" id="mPr" type="number" placeholder="50" min="0"></div>
+      </div>
+      <div class="fg"><label>Description (English)</label>
+        <textarea class="fc" id="mEn" rows="2" placeholder="Brief description..."></textarea></div>
+      <div class="fg"><label>विवरण (Hindi)</label>
+        <textarea class="fc" id="mHi" rows="2" placeholder="हिंदी में विवरण..."></textarea></div>
+      <button class="btn btn-s btn-full" onclick="doAddMed()">
+        <i class="fa-solid fa-plus"></i> Add Medicine
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- MAIN APP -->
+<div id="mainApp" style="display:none">
+<div class="scroll">
+
+  <!-- HOME -->
+  <div id="view-home" class="view on">
+    <div class="hero">
+      <div class="hero-logo" id="heroLogo"><i class="fa-solid fa-hospital-user"></i></div>
+      <h1 id="heroNm">HealthCare Clinic</h1>
+      <p class="hero-tag" id="heroTag">Your Health, Our Priority</p>
+      <div class="stats">
+        <div class="spill"><i class="fa-solid fa-pills"></i><span id="stMeds">0</span> Medicines</div>
+        <div class="spill"><i class="fa-solid fa-calendar-check"></i><span id="stAppts">0</span> Booked</div>
+      </div>
+    </div>
+    <div class="ctn" style="padding-top:6px">
+      <div class="sec">
+        <div class="sec-hd">
+          <div class="sec-title"><div class="sico"><i class="fa-solid fa-user-doctor"></i></div>Our Doctor</div>
+        </div>
+        <div class="card">
+          <div class="doc-row">
+            <div class="doc-av" id="docAv"><i class="fa-solid fa-user-doctor"></i></div>
+            <div class="doc-info">
+              <div class="doc-nm" id="docNm">Dr. Priya Sharma</div>
+              <div class="doc-q" id="docQ">MBBS, MD (General Medicine)</div>
+              <div class="doc-sp" id="docSp">General Physician & Family Doctor</div>
+              <div class="timing"><i class="fa-solid fa-clock"></i><span id="docTm">Mon–Sat: 9AM – 7PM</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="sec">
+        <div class="sec-hd">
+          <div class="sec-title"><div class="sico g"><i class="fa-solid fa-stethoscope"></i></div>Our Services</div>
+        </div>
+        <div class="svc-grid stg" id="svcGrid"></div>
+      </div>
+      <div class="sec">
+        <div class="sec-hd">
+          <div class="sec-title"><div class="sico o"><i class="fa-solid fa-pills"></i></div>Featured Medicines</div>
+          <button class="btn btn-gh btn-sm" onclick="goTab('meds',document.querySelector('[data-t=meds]'))">
+            View All <i class="fa-solid fa-chevron-right"></i>
+          </button>
+        </div>
+        <div class="med-grid stg" id="featMeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- MEDICINES -->
+  <div id="view-meds" class="view">
+    <div class="ctn">
+      <div class="sec" style="padding-top:14px">
+        <div class="sec-hd">
+          <div class="sec-title"><div class="sico o"><i class="fa-solid fa-pills"></i></div>All Medicines</div>
+          <span class="badge bd-o" id="medCnt">0 items</span>
+        </div>
+        <div class="med-grid stg" id="allMeds"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- APPOINTMENT -->
+  <div id="view-appt" class="view">
+    <div class="ctn">
+      <div class="sec" style="padding-top:14px">
+        <div class="sec-hd">
+          <div class="sec-title"><div class="sico"><i class="fa-solid fa-calendar-plus"></i></div>Book Appointment</div>
+        </div>
+        <div class="card">
+          <form class="fstack" style="padding:16px" id="apptForm" onsubmit="doBookAppt(event)">
+            <div class="frow">
+              <div class="fg"><label>Patient Ka Naam</label>
+                <input class="fc" id="aN" required placeholder="Poora naam"></div>
+              <div class="fg"><label>Umar (Age)</label>
+                <input class="fc" id="aA" type="number" required placeholder="Years" min="1" max="120"></div>
+            </div>
+            <div class="fg"><label>Gender</label>
+              <select class="fc" id="aG" required>
+                <option value="">Select Gender</option>
+                <option>Male</option><option>Female</option><option>Other</option>
+              </select>
+            </div>
+            <div class="fg"><label>Problem / Symptoms</label>
+              <textarea class="fc" id="aP" rows="3" required placeholder="Apni takleef batayein..."></textarea>
+            </div>
+            <div class="frow">
+              <div class="fg"><label>Date</label>
+                <input class="fc" id="aD" type="date" required></div>
+              <div class="fg"><label>Time</label>
+                <input class="fc" id="aTm" type="time" required></div>
+            </div>
+            <button type="submit" class="btn btn-p btn-full">
+              <i class="fa-solid fa-circle-check"></i> Appointment Book Karein
+            </button>
+          </form>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTACT -->
+  <div id="view-contact" class="view">
+    <div class="ctn">
+      <div class="sec" style="padding-top:14px">
+        <div class="sec-hd">
+          <div class="sec-title"><div class="sico g"><i class="fa-solid fa-location-dot"></i></div>Contact & Location</div>
+        </div>
+        <div class="ct-list">
+          <div class="ct-item">
+            <div class="ct-ico b"><i class="fa-solid fa-phone"></i></div>
+            <div><div class="ct-lbl">Phone</div><div class="ct-val" id="ctPh">+91 9876543210</div></div>
+            <div class="ct-acts">
+              <a id="callA" href="tel:+919876543210" class="btn btn-sm btn-p"><i class="fa-solid fa-phone"></i></a>
+              <a id="waA" href="https://wa.me/919876543210" target="_blank" class="btn btn-sm btn-s">
+                <i class="fa-brands fa-whatsapp"></i>
+              </a>
+            </div>
+          </div>
+          <div class="ct-item">
+            <div class="ct-ico pk"><i class="fa-solid fa-envelope"></i></div>
+            <div><div class="ct-lbl">Email</div><div class="ct-val" id="ctEm"><a href="/cdn-cgi/l/email-protection" class="__cf_email__" data-cfemail="adcec1c4c3c4ceedc8d5ccc0ddc1c883cec2c0">[email&#160;protected]</a></div></div>
+            <div class="ct-acts">
+              <a id="emailA" href="/cdn-cgi/l/email-protection#90" class="btn btn-sm btn-out"><i class="fa-solid fa-paper-plane"></i></a>
+            </div>
+          </div>
+          <div class="ct-item">
+            <div class="ct-ico o"><i class="fa-solid fa-location-dot"></i></div>
+            <div style="flex:1"><div class="ct-lbl">Address</div><div class="ct-val" id="ctAd">123 Health St</div></div>
+            <div class="ct-acts">
+              <a id="mapA" href="#" target="_blank" class="btn btn-sm btn-out">
+                <i class="fa-solid fa-map-location-dot"></i>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ADMIN -->
+  <div id="view-admin" class="view">
+    <div class="adm-wrap">
+      <div class="adm-top">
+        <div class="adm-title"><i class="fa-solid fa-shield-halved" style="color:var(--p);margin-right:7px"></i>Admin Panel</div>
+        <button class="btn btn-gh btn-sm" onclick="doAdminLogout()">
+          <i class="fa-solid fa-right-from-bracket"></i> Logout
+        </button>
+      </div>
+      <div class="tab-bar">
+        <button class="tb on" onclick="goAdmTab('clinic',this)">🏥 Clinic</button>
+        <button class="tb" onclick="goAdmTab('doctor',this)">👨‍⚕️ Doctor</button>
+        <button class="tb" onclick="goAdmTab('svc',this)">⚕️ Services</button>
+        <button class="tb" onclick="goAdmTab('med',this)">💊 Medicines</button>
+        <button class="tb" onclick="goAdmTab('appts',this)">📅 Bookings</button>
+        <button class="tb" onclick="goAdmTab('cfg',this)">⚙️ Settings</button>
+      </div>
+
+      <!-- CLINIC TAB -->
+      <div id="at-clinic" class="atab on">
+        <div class="card" style="padding:16px">
+          <div class="fstack">
+            <!-- LOGO UPLOAD -->
+            <div class="img-upload-wrap">
+              <label class="lbl">Clinic Logo (Gallery se)</label>
+              <div class="img-upload-row">
+                <div class="img-upload-box round" id="logoBox" onclick="triggerFileInput('logoFile')">
+                  <input type="file" id="logoFile" accept="image/*"
+                    onchange="handleImgUpload('logoFile','logoBox','logoData')"
+                    onclick="event.stopPropagation()">
+                  <img class="img-preview-inside" id="logoPreview" src="" alt="logo">
+                  <div class="img-upload-placeholder">
+                    <i class="fa-solid fa-camera"></i>
+                    <div class="upl-title">Logo Upload</div>
+                  </div>
+                  <div class="img-change-overlay">
+                    <button onclick="event.stopPropagation();triggerFileInput('logoFile')">
+                      <i class="fa-solid fa-camera"></i>
+                    </button>
+                    <button class="del-btn" onclick="event.stopPropagation();clearImg('logoBox','logoPreview','logoData')">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+                <input type="hidden" id="logoData" value="">
+                <div class="img-upload-fields">
+                  <div class="fg"><label>Clinic Ka Naam</label>
+                    <input class="fc" id="aC-nm" placeholder="Clinic Name"></div>
+                  <div class="fg"><label>Tagline</label>
+                    <input class="fc" id="aC-tag" placeholder="Tagline..."></div>
+                </div>
+              </div>
+            </div>
+            <div class="fg"><label>Phone</label><input class="fc" id="aC-ph" placeholder="+91 XXXXXXXXXX"></div>
+            <div class="fg"><label>WhatsApp (sirf digits)</label><input class="fc" id="aC-wa" placeholder="91XXXXXXXXXX"></div>
+            <div class="fg"><label>Email</label><input class="fc" id="aC-em" type="email" placeholder="clinic@example.com"></div>
+            <div class="fg"><label>Address</label><textarea class="fc" id="aC-ad" rows="2" placeholder="Poora pata"></textarea></div>
+            <div class="fg"><label>Google Maps URL</label><input class="fc" id="aC-map" placeholder="https://maps.google.com/..."></div>
+            <button class="btn btn-p btn-full" onclick="doSaveClinic()">
+              <i class="fa-solid fa-floppy-disk"></i> Save Clinic Info
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- DOCTOR TAB -->
+      <div id="at-doctor" class="atab">
+        <div class="card" style="padding:16px">
+          <div class="fstack">
+            <!-- DOCTOR PHOTO UPLOAD -->
+            <div class="img-upload-wrap">
+              <label class="lbl">Doctor ki Photo (Gallery se)</label>
+              <div class="img-upload-row">
+                <div class="img-upload-box round" id="docPhotoBox" onclick="triggerFileInput('docPhotoFile')">
+                  <input type="file" id="docPhotoFile" accept="image/*"
+                    onchange="handleImgUpload('docPhotoFile','docPhotoBox','docPhotoData')"
+                    onclick="event.stopPropagation()">
+                  <img class="img-preview-inside" id="docPhotoPreview" src="" alt="doctor">
+                  <div class="img-upload-placeholder">
+                    <i class="fa-solid fa-camera"></i>
+                    <div class="upl-title">Photo Upload</div>
+                  </div>
+                  <div class="img-change-overlay">
+                    <button onclick="event.stopPropagation();triggerFileInput('docPhotoFile')">
+                      <i class="fa-solid fa-camera"></i>
+                    </button>
+                    <button class="del-btn" onclick="event.stopPropagation();clearImg('docPhotoBox','docPhotoPreview','docPhotoData')">
+                      <i class="fa-solid fa-trash"></i>
+                    </button>
+                  </div>
+                </div>
+                <input type="hidden" id="docPhotoData" value="">
+                <div class="img-upload-fields">
+                  <div class="fg"><label>Doctor Ka Naam</label>
+                    <input class="fc" id="aD-nm" placeholder="Dr. Full Name"></div>
+                  <div class="fg"><label>Qualification</label>
+                    <input class="fc" id="aD-q" placeholder="MBBS, MD..."></div>
+                </div>
+              </div>
+            </div>
+            <div class="fg"><label>Specialization</label><input class="fc" id="aD-sp" placeholder="General Physician..."></div>
+            <div class="fg"><label>Timing</label><input class="fc" id="aD-tm" placeholder="Mon–Sat: 9AM – 6PM"></div>
+            <button class="btn btn-p btn-full" onclick="doSaveDoctor()">
+              <i class="fa-solid fa-floppy-disk"></i> Save Doctor Info
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- SERVICES TAB -->
+      <div id="at-svc" class="atab">
+        <div class="card" style="padding:16px">
+          <button class="btn btn-s btn-sm" style="margin-bottom:13px" onclick="openOv('ov-addsvc')">
+            <i class="fa-solid fa-plus"></i> Naya Service Add Karein
+          </button>
+          <div class="alist" id="admSvcList"></div>
+        </div>
+      </div>
+
+      <!-- MEDICINES TAB -->
+      <div id="at-med" class="atab">
+        <div class="card" style="padding:16px">
+          <button class="btn btn-s btn-sm" style="margin-bottom:13px" onclick="openOv('ov-addmed')">
+            <i class="fa-solid fa-plus"></i> Naya Medicine Add Karein
+          </button>
+          <div class="alist" id="admMedList"></div>
+        </div>
+      </div>
+
+      <!-- APPOINTMENTS TAB -->
+      <div id="at-appts" class="atab">
+        <div class="card" style="padding:16px">
+          <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:13px">
+            <span style="font-weight:700;font-size:.88rem">All Bookings</span>
+            <span class="badge bd-b" id="apptBadge">0</span>
+          </div>
+          <div class="al" id="admApptList"></div>
+        </div>
+      </div>
+
+      <!-- SETTINGS TAB -->
+      <div id="at-cfg" class="atab">
+        <div class="card" style="padding:16px;margin-bottom:11px">
+          <div class="sg-title">Display</div>
+          <div class="srow">
+            <div><div class="s-lbl">Dark Mode</div><div class="s-desc">Dark theme switch karein</div></div>
+            <label class="tog"><input type="checkbox" id="dmTog" onchange="onDarkToggle(this)"><div class="tog-tr"></div></label>
+          </div>
+        </div>
+        <div class="card" style="padding:16px;margin-bottom:11px">
+          <div class="sg-title">Admin Code Change Karein</div>
+          <div class="fstack" style="margin-top:8px">
+            <div class="fg"><label>Naya Code</label><input class="fc" id="nc1" type="password" placeholder="Min 6 characters"></div>
+            <div class="fg"><label>Confirm Naya Code</label><input class="fc" id="nc2" type="password" placeholder="Dobara likhein"></div>
+            <button class="btn btn-p btn-sm" onclick="doChangeCode()">
+              <i class="fa-solid fa-key"></i> Code Update Karein
+            </button>
+          </div>
+        </div>
+        <div class="card" style="padding:16px;margin-bottom:11px">
+          <div class="sg-title">Data Backup</div>
+          <div style="display:flex;gap:9px;flex-wrap:wrap;margin-top:8px">
+            <button class="btn btn-s btn-sm" onclick="doExport()">
+              <i class="fa-solid fa-download"></i> Export JSON
+            </button>
+            <label class="btn btn-gh btn-sm" style="cursor:pointer">
+              <i class="fa-solid fa-upload"></i> Import JSON
+              <input type="file" accept=".json" style="display:none" onchange="doImport(event)">
+            </label>
+          </div>
+        </div>
+        <div class="card" style="padding:16px;border:1.5px solid rgba(198,40,40,.28)">
+          <div class="sg-title" style="color:#C62828">Danger Zone</div>
+          <p style="font-size:.78rem;color:var(--muted);margin-bottom:11px;line-height:1.5">
+            Sabhi data — clinic info, medicines, appointments — hamesha ke liye delete ho jaega.
+          </p>
+          <button class="btn btn-d btn-sm" onclick="doResetAll()">
+            <i class="fa-solid fa-triangle-exclamation"></i> Reset All App Data
+          </button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+</div><!-- scroll -->
+</div><!-- mainApp -->
+
+<div class="toast" id="toast"></div>
+
+<script type="module">
+'use strict';
+
+/* ==============================================
+   FIREBASE SETUP
+   ============================================== */
+import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js";
+import { getDatabase, ref, set, get, push, remove, onValue, child }
+  from "https://www.gstatic.com/firebasejs/10.12.0/firebase-database.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyCHSE_FXsr5zqu9Nc--7wmguvlEKvDvhsU",
+  authDomain: "appp-510a2.firebaseapp.com",
+  databaseURL: "https://appp-510a2-default-rtdb.firebaseio.com",
+  projectId: "appp-510a2",
+  storageBucket: "appp-510a2.firebasestorage.app",
+  messagingSenderId: "77248648274",
+  appId: "1:77248648274:web:05fcc7e3a1b84b8cd33b8b"
+};
+
+const app = initializeApp(firebaseConfig);
+const database = getDatabase(app);
+
+/* ==============================================
+   DB — Firebase + localStorage hybrid
+   localStorage: user, dark (device-specific)
+   Firebase: clinic data, medicines, services, appointments
+   ============================================== */
+const DB = {
+  // In-memory cache (for sync functions that need data immediately)
+  _cache: null,
+  _appts: [],
+
+  _def() {
+    return {
+      clinicName:'HealthCare Clinic',
+      tagline:'Your Health, Our Priority ✨',
+      logoImg:'',
+      phone:'+91 9876543210',
+      whatsapp:'919876543210',
+      email:'clinic@healthcare.com',
+      address:'123 Health Street, Medical Colony, City – 400001',
+      mapUrl:'https://maps.google.com',
+      doctor:{
+        name:'Dr. Priya Sharma',
+        qual:'MBBS, MD (General Medicine)',
+        spec:'General Physician & Family Doctor',
+        timing:'Mon–Sat: 9:00 AM – 7:00 PM',
+        photo:''
+      },
+      services:[
+        {id:1,name:'General Checkup',icon:'fa-stethoscope'},
+        {id:2,name:'Blood Tests',icon:'fa-droplet'},
+        {id:3,name:'ECG',icon:'fa-heart-pulse'},
+        {id:4,name:'Child Care',icon:'fa-baby'},
+        {id:5,name:'Vaccination',icon:'fa-syringe'},
+        {id:6,name:'X-Ray',icon:'fa-radiation'},
+        {id:7,name:'Dental Care',icon:'fa-tooth'},
+        {id:8,name:'Eye Care',icon:'fa-eye'}
+      ],
+      medicines:[
+        {id:1,name:'Paracetamol 500mg',price:'25',descEn:'Pain reliever & fever reducer.',descHi:'दर्द निवारक और बुखार कम करने वाली दवा।',img:''},
+        {id:2,name:'Azithromycin 500mg',price:'85',descEn:'Antibiotic for infections.',descHi:'बैक्टीरियल संक्रमण के लिए एंटीबायोटिक।',img:''},
+        {id:3,name:'ORS Sachet',price:'10',descEn:'Oral rehydration salts.',descHi:'पानी की कमी दूर करने के लिए।',img:''},
+        {id:4,name:'Amoxicillin 250mg',price:'45',descEn:'Broad-spectrum antibiotic.',descHi:'व्यापक उपयोग की एंटीबायोटिक।',img:''}
+      ],
+      adminCode:'12345678'
+    };
+  },
+
+  // Sync getter — uses cache
+  getData() {
+    if (this._cache) return this._cache;
+    return this._def();
+  },
+
+  // Async — pehle main data load karo (fast), phir images (slow)
+  async fetchData() {
+    try {
+      // Step 1: Fast main data fetch (no images)
+      const snap = await get(ref(database, 'clinicData'));
+      if (snap.exists()) {
+        const d = this._def();
+        const p = snap.val();
+        this._cache = {
+          ...d, ...p,
+          doctor: {...d.doctor, ...(p.doctor||{})},
+          services: Array.isArray(p.services) ? p.services : d.services,
+          medicines: Array.isArray(p.medicines) ? p.medicines : d.medicines
+        };
+      } else {
+        this._cache = this._def();
+        await set(ref(database, 'clinicData'), this._cache);
+      }
+      // Step 2: Load images in background (non-blocking)
+      this._loadImagesBackground();
+      return this._cache;
+    } catch(e) {
+      console.error('Firebase fetch error:', e);
+      this._cache = this._def();
+      return this._cache;
+    }
+  },
+
+  // Load images in background without blocking UI
+  async _loadImagesBackground() {
+    try {
+      const snap = await get(ref(database, 'clinicImages'));
+      if (!snap.exists() || !this._cache) return;
+      const imgs = snap.val();
+      if(imgs.logoImg) this._cache.logoImg = imgs.logoImg;
+      if(imgs.doctorPhoto && this._cache.doctor) this._cache.doctor.photo = imgs.doctorPhoto;
+      if(imgs.medImgs && this._cache.medicines) {
+        imgs.medImgs.forEach(mi => {
+          const m = this._cache.medicines.find(x => x.id == mi.id);
+          if(m) m.img = mi.img;
+        });
+      }
+      // Silently re-render with images now loaded
+      renderAll();
+    } catch(e) { /* ignore image load errors */ }
+  },
+
+  // Save to Firebase — images alag node mein taki main data fast rahe
+  async setData(obj) {
+    try {
+      this._cache = obj;
+      // Separate images from main data for faster fetching
+      const images = {
+        logoImg: obj.logoImg || '',
+        doctorPhoto: (obj.doctor && obj.doctor.photo) || '',
+        medImgs: (obj.medicines || []).map(m => ({id: m.id, img: m.img || ''}))
+      };
+      // Strip images from main object for fast load
+      const lean = JSON.parse(JSON.stringify(obj));
+      lean.logoImg = '';
+      if(lean.doctor) lean.doctor.photo = '';
+      (lean.medicines||[]).forEach(m => m.img = '');
+
+      await Promise.all([
+        set(ref(database, 'clinicData'), lean),
+        set(ref(database, 'clinicImages'), images)
+      ]);
+      return true;
+    } catch(e) {
+      console.error('Firebase save error:', e);
+      toast('Firebase save error! Check internet.','err');
+      return false;
+    }
+  },
+
+  // Appointments — Firebase
+  async fetchAppts() {
+    try {
+      const snap = await get(ref(database, 'appointments'));
+      if (snap.exists()) {
+        const val = snap.val();
+        this._appts = Object.entries(val).map(([k,v]) => ({...v, _key:k}));
+      } else {
+        this._appts = [];
+      }
+      return this._appts;
+    } catch(e) { return []; }
+  },
+
+  getAppts() { return this._appts || []; },
+
+  async addAppt(appt) {
+    try {
+      const newRef = push(ref(database, 'appointments'));
+      await set(newRef, appt);
+      this._appts.push({...appt, _key: newRef.key});
+      return true;
+    } catch(e) {
+      toast('Appointment save error!','err');
+      return false;
+    }
+  },
+
+  async delAppt(key) {
+    try {
+      await remove(ref(database, 'appointments/' + key));
+      this._appts = this._appts.filter(a => a._key !== key);
+      return true;
+    } catch(e) { return false; }
+  },
+
+  // User & Dark — localStorage only (device-specific)
+  getUser(){ try{ return JSON.parse(localStorage.getItem('clinic_user')||'null'); }catch{ return null; } },
+  setUser(u){ try{ localStorage.setItem('clinic_user', JSON.stringify(u)); }catch{} },
+  getDark(){ return localStorage.getItem('clinic_dark')==='1'; },
+  setDark(v){ localStorage.setItem('clinic_dark', v?'1':'0'); },
+
+  async nukeAll() {
+    try {
+      await set(ref(database, 'clinicData'), null);
+      await set(ref(database, 'appointments'), null);
+      localStorage.removeItem('clinic_user');
+      localStorage.removeItem('clinic_dark');
+      this._cache = null;
+      this._appts = [];
+    } catch(e) {}
+  },
+
+  // Smart polling — 90 sec mein ek baar check karo
+  _lastFetch: 0,
+  startPolling() {
+    setInterval(async () => {
+      const now = Date.now();
+      if (now - this._lastFetch < 90000) return;
+      this._lastFetch = now;
+      await this.fetchData();
+      await this.fetchAppts();
+      renderAll();
+      if (isAdminIn) renderAdmAppts();
+    }, 90000);
+  }
+};
+
+let isAdminIn = false;
+
+/* ==============================================
+   IMAGE UPLOAD HELPERS
+   ============================================== */
+
+// Trigger file picker
+function triggerFileInput(fileInputId) {
+  const el = _id(fileInputId);
+  if(el) el.click();
+}
+
+// Convert selected file to base64 and show preview
+function handleImgUpload(fileInputId, boxId, dataInputId) {
+  const file = _id(fileInputId).files[0];
+  if (!file) return;
+
+  // Check file size — base64 increases size by ~33%
+  // Warn if > 1MB original (will become ~1.3MB base64)
+  if (file.size > 1.5 * 1024 * 1024) {
+    toast('Image bahut badi hai! 1.5MB se chhoti image choose karein.', 'err');
+    return;
+  }
+
+  const reader = new FileReader();
+  reader.onload = function(e) {
+    const base64 = e.target.result; // data:image/...;base64,...
+
+    // Compress the image before storing
+    compressImage(base64, 400, 0.60, function(compressed) {
+      // Store in hidden input
+      _id(dataInputId).value = compressed;
+
+      // Show preview
+      const preview = _id(fileInputId.replace('File','Preview'));
+      if (preview) {
+        preview.src = compressed;
+      }
+
+      // Mark box as having image
+      const box = _id(boxId);
+      if (box) box.classList.add('has-img');
+
+      toast('Image upload ho gayi ✓', 'ok');
+    });
+  };
+  reader.readAsDataURL(file);
+}
+
+// Compress image using canvas
+function compressImage(base64, maxWidth, quality, callback) {
+  const img = new Image();
+  img.onload = function() {
+    let w = img.width, h = img.height;
+    if (w > maxWidth) { h = Math.round(h * maxWidth / w); w = maxWidth; }
+
+    const canvas = document.createElement('canvas');
+    canvas.width = w; canvas.height = h;
+    const ctx = canvas.getContext('2d');
+    ctx.drawImage(img, 0, 0, w, h);
+    callback(canvas.toDataURL('image/jpeg', quality));
+  };
+  img.src = base64;
+}
+
+// Clear / remove image
+function clearImg(boxId, previewId, dataInputId) {
+  const box = _id(boxId);
+  const preview = _id(previewId);
+  const data = _id(dataInputId);
+  const fileInput = _id(boxId.replace('Box','File'));
+
+  if (box) box.classList.remove('has-img');
+  if (preview) { preview.src = ''; }
+  if (data) data.value = '';
+  if (fileInput) fileInput.value = '';
+}
+
+// Load existing image into upload box (when populating admin forms)
+function loadImgIntoBox(base64, boxId, previewId, dataInputId) {
+  if (!base64) {
+    clearImg(boxId, previewId, dataInputId);
+    return;
+  }
+  const box = _id(boxId);
+  const preview = _id(previewId);
+  const data = _id(dataInputId);
+  if (preview) preview.src = base64;
+  if (data) data.value = base64;
+  if (box) box.classList.add('has-img');
+}
+
+/* ==============================================
+   BOOT
+   ============================================== */
+document.addEventListener('DOMContentLoaded', async () => {
+  // Dark mode
+  if (DB.getDark()) {
+    document.body.classList.add('dark');
+    _id('darkIco').className = 'fa-solid fa-sun';
+    const dt = _id('dmTog'); if(dt) dt.checked = true;
+  }
+
+  // Date default
+  _id('aD').value = new Date().toISOString().slice(0,10);
+
+  // Show loading screen
+  _id('mainApp').style.display = 'none';
+
+  // Fetch from Firebase with timeout
+  try {
+    const timeout = new Promise((_,rej) => setTimeout(() => rej(new Error('timeout')), 8000));
+    await Promise.race([Promise.all([DB.fetchData(), DB.fetchAppts()]), timeout]);
+  } catch(e) {
+    console.warn('Firebase slow/offline, using cached/default data');
+  }
+
+  // Hide loading screen
+  const loader = _id('appLoading');
+  if(loader) { loader.classList.add('hide'); setTimeout(()=>loader.remove(), 500); }
+
+  // Start polling (90 sec interval)
+  DB._lastFetch = Date.now();
+  DB.startPolling();
+
+  _id('mainApp').style.display = 'block';
+  renderAll();
+
+  const user = DB.getUser();
+  if (!user) {
+    openOv('ov-welcome');
+  } else {
+    if (user.name) _id('aN').value = user.name;
+  }
+});
+
+/* ==============================================
+   RENDER
+   ============================================== */
+function renderAll() {
+  const D = DB.getData();
+  renderHeader(D);
+  renderHero(D);
+  renderDoctor(D);
+  renderServices(D);
+  renderMedicines(D);
+  renderContact(D);
+  renderStats(D);
+}
+
+function renderHeader(D) {
+  _id('hdrName').textContent = D.clinicName;
+  const el = _id('hdrLogo');
+  el.innerHTML = D.logoImg
+    ? `<img src="${D.logoImg}" alt="logo">`
+    : `<i class="fa-solid fa-hospital-user"></i>`;
+}
+
+function renderHero(D) {
+  _id('heroNm').textContent  = D.clinicName;
+  _id('heroTag').textContent = D.tagline;
+  const el = _id('heroLogo');
+  el.innerHTML = D.logoImg
+    ? `<img src="${D.logoImg}" alt="logo">`
+    : `<i class="fa-solid fa-hospital-user"></i>`;
+}
+
+function renderDoctor(D) {
+  const dc = D.doctor;
+  _id('docNm').textContent = dc.name;
+  _id('docQ').textContent  = dc.qual;
+  _id('docSp').textContent = dc.spec;
+  _id('docTm').textContent = dc.timing;
+  const av = _id('docAv');
+  av.innerHTML = dc.photo
+    ? `<img src="${dc.photo}" alt="doctor">`
+    : `<i class="fa-solid fa-user-doctor"></i>`;
+}
+
+function renderServices(D) {
+  const grid = _id('svcGrid');
+  const svcs = D.services || [];
+  grid.innerHTML = svcs.length
+    ? svcs.map(s=>`
+        <div class="svc-card">
+          <div class="sv-ico"><i class="fa-solid ${x(s.icon)}"></i></div>
+          <div class="sv-nm">${x(s.name)}</div>
+        </div>`).join('')
+    : `<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-list"></i><p>Koi service nahi add ki</p></div>`;
+}
+
+function medCardHTML(m) {
+  const img = m.img
+    ? `<div class="med-img"><img src="${m.img}" alt="${x(m.name)}"></div>`
+    : `<div class="med-img"><i class="fa-solid fa-pills"></i></div>`;
+  const nm = encodeURIComponent(m.name||'');
+  const pr = String(m.price||'0');
+  return `<div class="med-card"
+    onpointerdown="startHoldById('${nm}','${pr}',this,event)"
+    onpointermove="checkScrollCancel(this,event)"
+    onpointerup="cancelHold(this)"
+    onpointerleave="cancelHold(this)"
+    oncontextmenu="openMedById(event,'${nm}','${pr}')"
+    style="cursor:pointer;user-select:none;-webkit-user-select:none;touch-action:pan-y">
+    ${img}
+    <div class="med-body">
+      <div class="med-nm">${x(m.name)}</div>
+      <div class="med-pr">&#8377;${x(String(m.price))}</div>
+      ${m.descEn?`<div class="med-en">${x(m.descEn)}</div>`:''}
+      ${m.descHi?`<div class="med-hi">${x(m.descHi)}</div>`:''}
+    </div>
+  </div>`;
+}
+
+function renderMedicines(D) {
+  const meds = D.medicines || [];
+  const cnt = _id('medCnt');
+  if(cnt) cnt.textContent = meds.length + ' items';
+  const empty = `<div class="empty" style="grid-column:1/-1"><i class="fa-solid fa-pills"></i><p>Koi medicine nahi add ki</p></div>`;
+  const feat = _id('featMeds'); if(feat) feat.innerHTML = meds.length?meds.slice(0,4).map(medCardHTML).join(''):empty;
+  const all  = _id('allMeds');  if(all)  all.innerHTML  = meds.length?meds.map(medCardHTML).join(''):empty;
+}
+
+function renderContact(D) {
+  txt('ctPh', D.phone); txt('ctEm', D.email); txt('ctAd', D.address);
+  href('callA',  'tel:' + (D.phone||'').replace(/\s+/g,''));
+  href('waA',    'https://wa.me/' + (D.whatsapp||''));
+  href('emailA', 'mailto:' + (D.email||''));
+  href('mapA',   D.mapUrl || '#');
+}
+
+function renderStats(D) {
+  txt('stMeds',  String((D.medicines||[]).length));
+  txt('stAppts', String(DB.getAppts().length));
+}
+
+/* ==============================================
+   NAV
+   ============================================== */
+function goTab(tab, btn) {
+  document.querySelectorAll('.view').forEach(v=>v.classList.remove('on'));
+  document.querySelectorAll('.ni').forEach(n=>n.classList.remove('on'));
+  const v = _id('view-'+tab); if(v) v.classList.add('on');
+  if(btn) btn.classList.add('on');
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+/* ==============================================
+   USER
+   ============================================== */
+function doSaveUser() {
+  const name  = _id('wName').value.trim();
+  const phone = _id('wPhone').value.trim();
+  if (!name)         { toast('Apna naam likhein','err'); _id('wName').focus(); return; }
+  if (phone.length<8){ toast('Valid mobile number daalen','err'); _id('wPhone').focus(); return; }
+  DB.setUser({name, phone});
+  closeOv('ov-welcome');
+  _id('mainApp').style.display = 'block';
+  renderAll();
+  if(name) _id('aN').value = name;
+}
+
+/* ==============================================
+   APPOINTMENT
+   ============================================== */
+async function doBookAppt(e) {
+  e.preventDefault();
+  const user = DB.getUser();
+  const appt = {
+    id:       Date.now(),
+    name:     _id('aN').value.trim(),
+    age:      _id('aA').value,
+    gender:   _id('aG').value,
+    problem:  _id('aP').value.trim(),
+    date:     _id('aD').value,
+    time:     _id('aTm').value,
+    phone:    user?user.phone:'',
+    bookedAt: new Date().toISOString()
+  };
+  toast('Booking ho rahi hai...','inf');
+  const ok = await DB.addAppt(appt);
+  if(ok) {
+    _id('apptForm').reset();
+    _id('aD').value = new Date().toISOString().slice(0,10);
+    const u = DB.getUser(); if(u) _id('aN').value = u.name||'';
+    openOv('ov-apptok');
+    renderStats(DB.getData());
+    const b = _id('apptBadge'); if(b) b.textContent = DB.getAppts().length;
+  }
+}
+
+/* ==============================================
+   ADMIN
+   ============================================== */
+function openAdminLogin() {
+  _id('adminCodeIn').value = '';
+  openOv('ov-adminlogin');
+  setTimeout(()=>_id('adminCodeIn').focus(), 300);
+}
+
+function doVerifyAdmin() {
+  const D = DB.getData();
+  if (_id('adminCodeIn').value === D.adminCode) {
+    closeOv('ov-adminlogin');
+    isAdminIn = true;
+    addAdminNavBtn();
+    goTab('admin', _id('adminNavBtn'));
+    populateAdminForms();
+    toast('Admin access granted ✓','ok');
+  } else {
+    toast('Wrong code! Try again.','err');
+    _id('adminCodeIn').select();
+  }
+}
+
+function addAdminNavBtn() {
+  if(_id('adminNavBtn')) return;
+  const nav = _id('bnav');
+  const btn = document.createElement('button');
+  btn.className='ni'; btn.id='adminNavBtn'; btn.dataset.t='admin';
+  btn.innerHTML='<i class="fa-solid fa-shield-halved"></i><span>Admin</span>';
+  btn.onclick = function(){ goTab('admin',this); populateAdminForms(); };
+  nav.appendChild(btn);
+}
+
+function doAdminLogout() {
+  isAdminIn = false;
+  const btn = _id('adminNavBtn'); if(btn) btn.remove();
+  goTab('home', document.querySelector('[data-t="home"]'));
+  document.querySelector('[data-t="home"]').classList.add('on');
+  toast('Logout ho gaye');
+}
+
+/* Fill admin forms with current DB data */
+function populateAdminForms() {
+  const D = DB.getData();
+
+  // Clinic
+  setVal('aC-nm',  D.clinicName);
+  setVal('aC-tag', D.tagline);
+  setVal('aC-ph',  D.phone);
+  setVal('aC-wa',  D.whatsapp);
+  setVal('aC-em',  D.email);
+  setVal('aC-ad',  D.address);
+  setVal('aC-map', D.mapUrl||'');
+  // Load logo image
+  loadImgIntoBox(D.logoImg||'', 'logoBox','logoPreview','logoData');
+
+  // Doctor
+  setVal('aD-nm', D.doctor.name);
+  setVal('aD-q',  D.doctor.qual);
+  setVal('aD-sp', D.doctor.spec);
+  setVal('aD-tm', D.doctor.timing);
+  // Load doctor photo
+  loadImgIntoBox(D.doctor.photo||'', 'docPhotoBox','docPhotoPreview','docPhotoData');
+
+  // Dark toggle
+  const dt = _id('dmTog'); if(dt) dt.checked = document.body.classList.contains('dark');
+
+  renderAdmServices(D);
+  renderAdmMedicines(D);
+  renderAdmAppts();
+}
+
+/* SAVE CLINIC */
+async function doSaveClinic() {
+  const D = DB.getData();
+  D.clinicName = getVal('aC-nm');
+  D.tagline    = getVal('aC-tag');
+  D.logoImg    = _id('logoData').value || '';
+  D.phone      = getVal('aC-ph');
+  D.whatsapp   = getVal('aC-wa');
+  D.email      = getVal('aC-em');
+  D.address    = getVal('aC-ad');
+  D.mapUrl     = getVal('aC-map');
+  toast('Saving...','inf');
+  if(await DB.setData(D)) {
+    renderAll();
+    toast('Clinic info save ho gayi ✓ (Sab phones pe update hoga)','ok');
+  }
+}
+
+/* SAVE DOCTOR */
+async function doSaveDoctor() {
+  const D = DB.getData();
+  D.doctor.name   = getVal('aD-nm');
+  D.doctor.qual   = getVal('aD-q');
+  D.doctor.spec   = getVal('aD-sp');
+  D.doctor.timing = getVal('aD-tm');
+  D.doctor.photo  = _id('docPhotoData').value || '';
+  toast('Saving...','inf');
+  if(await DB.setData(D)) {
+    renderDoctor(D);
+    toast('Doctor info save ho gayi ✓ (Sab phones pe update hoga)','ok');
+  }
+}
+
+/* SERVICES */
+function renderAdmServices(D) {
+  const svcs = D.services||[];
+  const el = _id('admSvcList'); if(!el) return;
+  el.innerHTML = svcs.length
+    ? svcs.map((s,i)=>`
+        <div class="ali">
+          <div class="ali-ico"><i class="fa-solid ${x(s.icon)}"></i></div>
+          <div class="ali-nm">${x(s.name)}</div>
+          <button class="btn btn-d btn-xs" onclick="doDelSvc(${i})">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>`).join('')
+    : `<div class="empty"><i class="fa-solid fa-list-check"></i><p>Koi service nahi</p></div>`;
+}
+
+async function doAddSvc() {
+  const name = getVal('svcNm');
+  const ico  = getVal('svcIco') || 'fa-plus';
+  if(!name){ toast('Service ka naam likhein','err'); return; }
+  const icon = ico.startsWith('fa-')?ico:'fa-'+ico;
+  const D = DB.getData();
+  D.services.push({id:Date.now(),name,icon});
+  toast('Saving...','inf');
+  if(await DB.setData(D)) {
+    renderServices(D);
+    renderAdmServices(D);
+    setVal('svcNm',''); setVal('svcIco','');
+    closeOv('ov-addsvc');
+    toast('Service add ho gayi ✓','ok');
+  }
+}
+
+async function doDelSvc(i) {
+  if(!confirm('Yeh service remove karein?')) return;
+  const D = DB.getData();
+  D.services.splice(i,1);
+  await DB.setData(D);
+  renderServices(D);
+  renderAdmServices(D);
+  toast('Service remove ho gayi');
+}
+
+/* MEDICINES */
+function renderAdmMedicines(D) {
+  const meds = D.medicines||[];
+  const el = _id('admMedList'); if(!el) return;
+  el.innerHTML = meds.length
+    ? meds.map((m,i)=>`
+        <div class="ali">
+          ${m.img?`<img src="${m.img}" style="width:32px;height:32px;border-radius:6px;object-fit:cover;flex-shrink:0">`:'<div class="ali-ico"><i class="fa-solid fa-capsules"></i></div>'}
+          <div class="ali-nm">${x(m.name)}</div>
+          <span class="ali-badge">₹${x(String(m.price))}</span>
+          <button class="btn btn-d btn-xs" onclick="doDelMed(${i})">
+            <i class="fa-solid fa-trash"></i>
+          </button>
+        </div>`).join('')
+    : `<div class="empty"><i class="fa-solid fa-pills"></i><p>Koi medicine nahi</p></div>`;
+}
+
+async function doAddMed() {
+  const name  = getVal('mNm');
+  const price = getVal('mPr');
+  if(!name||!price){ toast('Naam aur price zaroori hai','err'); return; }
+
+  const imgData = _id('medImgData').value || '';
+
+  const D = DB.getData();
+  D.medicines.push({
+    id:Date.now(), name, price,
+    descEn: getVal('mEn'),
+    descHi: getVal('mHi'),
+    img:    imgData
+  });
+
+  toast('Saving...','inf');
+  if(await DB.setData(D)) {
+    renderMedicines(D);
+    renderAdmMedicines(D);
+    renderStats(D);
+    ['mNm','mPr','mEn','mHi'].forEach(id=>setVal(id,''));
+    clearImg('medImgBox','medImgPreview','medImgData');
+    _id('medImgFile').value = '';
+    closeOv('ov-addmed');
+    toast('Medicine add ho gayi ✓','ok');
+  }
+}
+
+async function doDelMed(i) {
+  if(!confirm('Yeh medicine remove karein?')) return;
+  const D = DB.getData();
+  D.medicines.splice(i,1);
+  await DB.setData(D);
+  renderMedicines(D);
+  renderAdmMedicines(D);
+  renderStats(D);
+  toast('Medicine remove ho gayi');
+}
+
+function renderAdmAppts() {
+  const appts = DB.getAppts();
+  const el = _id('admApptList');
+  const badge = _id('apptBadge');
+  if(badge) badge.textContent = appts.length;
+  if(!el) return;
+  el.innerHTML = appts.length
+    ? appts.slice().reverse().map(a=>`
+        <div class="ac">
+          <div class="ac-nm">${x(a.name)}
+            <span class="badge bd-b">${x(a.gender)}, ${x(String(a.age))}y</span>
+          </div>
+          <div class="ac-meta">
+            <span><i class="fa-solid fa-phone"></i>${x(a.phone||'N/A')}</span>
+            <span><i class="fa-solid fa-calendar"></i>${x(a.date)}</span>
+            <span><i class="fa-solid fa-clock"></i>${x(a.time)}</span>
+          </div>
+          <div class="ac-prob"><b>Problem:</b> ${x(a.problem)}</div>
+          <div class="ac-ft">
+            <span class="badge bd-g"><i class="fa-solid fa-circle-check"></i> Received</span>
+            <button class="btn btn-d btn-xs" onclick="doDelAppt('${a._key||a.id}')">
+              <i class="fa-solid fa-trash"></i> Delete
+            </button>
+          </div>
+        </div>`).join('')
+    : `<div class="empty"><i class="fa-solid fa-calendar-xmark"></i><p>Koi appointment nahi abhi</p></div>`;
+}
+
+async function doDelAppt(key) {
+  if(!confirm('Appointment delete karein?')) return;
+  await DB.delAppt(key);
+  renderAdmAppts();
+  renderStats(DB.getData());
+  toast('Appointment delete ho gayi');
+}
+
+async function doChangeCode() {
+  const nc1=getVal('nc1'), nc2=getVal('nc2');
+  if(nc1.length<6){ toast('Code min 6 characters ka hona chahiye','err'); return; }
+  if(nc1!==nc2)   { toast('Dono code match nahi kar rahe!','err'); return; }
+  const D=DB.getData(); D.adminCode=nc1;
+  await DB.setData(D);
+  setVal('nc1',''); setVal('nc2','');
+  toast('Admin code update ho gaya ✓','ok');
+}
+
+function doExport() {
+  const payload={version:3,exportedAt:new Date().toISOString(),
+    clinicData:DB.getData(),appointments:DB.getAppts()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const url=URL.createObjectURL(blob);
+  const a=document.createElement('a');
+  a.href=url; a.download='clinic-backup-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click(); URL.revokeObjectURL(url);
+  toast('Data export ho gaya ✓','ok');
+}
+
+async function doImport(e) {
+  const file=e.target.files[0]; if(!file) return;
+  const reader=new FileReader();
+  reader.onload=async ev=>{
+    try{
+      const d=JSON.parse(ev.target.result);
+      if(d.clinicData) await DB.setData(d.clinicData);
+      renderAll(); populateAdminForms();
+      toast('Data import ho gaya ✓','ok');
+    }catch{ toast('Invalid JSON file!','err'); }
+  };
+  reader.readAsText(file);
+  e.target.value='';
+}
+
+async function doResetAll() {
+  if(!confirm('⚠️ Sab kuch permanently delete ho jaega!')) return;
+  if(!confirm('Pakka sure hain? Yeh undo nahi hoga.')) return;
+  await DB.nukeAll();
+  toast('Sab data clear ho gaya. Reload ho raha hai...','err');
+  setTimeout(()=>location.reload(), 1600);
+}
+
+/* ADMIN TABS */
+function goAdmTab(tab, btn) {
+  document.querySelectorAll('.atab').forEach(t=>t.classList.remove('on'));
+  document.querySelectorAll('.tb').forEach(b=>b.classList.remove('on'));
+  const el=_id('at-'+tab); if(el) el.classList.add('on');
+  if(btn) btn.classList.add('on');
+}
+
+/* DARK MODE */
+function toggleDark(){ _applyDark(!document.body.classList.contains('dark')); }
+function onDarkToggle(chk){ _applyDark(chk.checked); }
+function _applyDark(on){
+  document.body.classList.toggle('dark',on);
+  DB.setDark(on);
+  _id('darkIco').className = on?'fa-solid fa-sun':'fa-solid fa-moon';
+  const dt=_id('dmTog'); if(dt) dt.checked=on;
+  toast(on?'Dark mode on 🌙':'Light mode on ☀️','inf');
+}
+
+/* OVERLAYS */
+function openOv(id){  const el=_id(id); if(el) el.classList.add('on'); }
+function closeOv(id){ const el=_id(id); if(el) el.classList.remove('on'); }
+document.addEventListener('click', e=>{
+  if(e.target.classList.contains('ov') && e.target.id!=='ov-welcome')
+    closeOv(e.target.id);
+});
+document.addEventListener('keydown', e=>{
+  if(e.key==='Escape')
+    document.querySelectorAll('.ov.on').forEach(o=>{
+      if(o.id!=='ov-welcome') o.classList.remove('on');
+    });
+});
+
+/* TOAST */
+let _tt;
+function toast(msg, type=''){
+  const el=_id('toast');
+  clearTimeout(_tt);
+  el.textContent=msg;
+  el.className='toast on'+(type?' '+type:'');
+  _tt=setTimeout(()=>el.classList.remove('on'), 3200);
+}
+
+/* HELPERS */
+function _id(id)          { return document.getElementById(id); }
+function txt(id,val)      { const el=_id(id); if(el) el.textContent=val; }
+function href(id,val)     { const el=_id(id); if(el) el.href=val; }
+function setVal(id,val)   { const el=_id(id); if(el) el.value=val; }
+function getVal(id)       { const el=_id(id); return el ? el.value.trim() : ''; }
+function x(str)           { if(!str) return ''; return String(str).replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;'); }
+
+// Expose functions globally (needed since we're in ES module)
+window.goTab=goTab; window.toggleDark=toggleDark; window.onDarkToggle=onDarkToggle;
+window.openAdminLogin=openAdminLogin; window.doVerifyAdmin=doVerifyAdmin; window.doAdminLogout=doAdminLogout;
+window.goAdmTab=goAdmTab; window.doSaveClinic=doSaveClinic; window.doSaveDoctor=doSaveDoctor;
+window.doAddSvc=doAddSvc; window.doDelSvc=doDelSvc; window.openOv=openOv; window.closeOv=closeOv;
+window.doAddMed=doAddMed; window.doDelMed=doDelMed; window.doBookAppt=doBookAppt;
+window.doDelAppt=doDelAppt; window.doChangeCode=doChangeCode; window.doExport=doExport;
+window.doImport=doImport; window.doResetAll=doResetAll; window.doSaveUser=doSaveUser;
+window.populateAdminForms=populateAdminForms;
+window.triggerFileInput=triggerFileInput; window.handleImgUpload=handleImgUpload;
+window.clearImg=clearImg; window.compressImage=compressImage;
+window.startHold=startHold; window.startHoldById=startHoldById; window.checkScrollCancel=checkScrollCancel;
+window.cancelHold=cancelHold; window.openMedById=openMedById; window.closeMedAI=closeMedAI;
+window.openSanjivni=openSanjivni; window.closeSanjivni=closeSanjivni;
+window.saiChipClick=saiChipClick; window.saiKeyDown=saiKeyDown; window.saiSend=saiSend;
+window.spawnParticles=spawnParticles; window.toast=toast;
+</script>
+
+<!-- ========== SANJIVNI AI CHATBOT ========== -->
+<style>
+/* SANJIVNI AI - FLOATING BUTTON */
+.sai-fab {
+  position: fixed;
+  bottom: 80px;
+  right: 16px;
+  z-index: 800;
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  border: none;
+  background: linear-gradient(135deg, #6a11cb, #2575fc);
+  box-shadow: 0 4px 24px rgba(106,17,203,.55), 0 0 0 0 rgba(106,17,203,.4);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer;
+  animation: sai-pulse 2.4s infinite, sai-float 3s ease-in-out infinite;
+  transition: transform .2s;
+  overflow: hidden;
+}
+.sai-fab:active { transform: scale(.88); }
+.sai-fab::before {
+  content: '';
+  position: absolute; inset: 0;
+  border-radius: 50%;
+  background: linear-gradient(135deg,rgba(255,255,255,.18),transparent);
+}
+.sai-fab-ring {
+  position: fixed; bottom: 80px; right: 16px;
+  width: 60px; height: 60px; border-radius: 50%;
+  border: 2px solid rgba(106,17,203,.5);
+  z-index: 799;
+  animation: sai-ring 2.4s infinite;
+  pointer-events: none;
+}
+.sai-fab-ring2 {
+  animation-delay: .8s;
+  opacity:.5;
+  position: fixed; bottom: 80px; right: 16px;
+  width: 60px; height: 60px; border-radius: 50%;
+  border: 2px solid rgba(37,117,252,.4);
+  z-index: 798;
+  animation: sai-ring 2.4s infinite .8s;
+  pointer-events: none;
+}
+.sai-fab-ico {
+  font-size: 26px;
+  background: linear-gradient(135deg,#fff,#e0cfff);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+  position: relative; z-index: 1;
+}
+.sai-fab-label {
+  position: absolute;
+  bottom: -7px; left: 50%; transform: translateX(-50%);
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  color: #fff; font-size: .52rem; font-weight: 700;
+  letter-spacing: .06em; border-radius: 20px;
+  padding: 2px 7px; white-space: nowrap;
+  box-shadow: 0 2px 8px rgba(106,17,203,.4);
+}
+
+@keyframes sai-pulse {
+  0%,100% { box-shadow: 0 4px 24px rgba(106,17,203,.55), 0 0 0 0 rgba(106,17,203,.5); }
+  50%      { box-shadow: 0 4px 24px rgba(106,17,203,.55), 0 0 0 14px rgba(106,17,203,.0); }
+}
+@keyframes sai-float {
+  0%,100% { transform: translateY(0); }
+  50%      { transform: translateY(-7px); }
+}
+@keyframes sai-ring {
+  0%   { transform: scale(1); opacity:.7; }
+  100% { transform: scale(2.2); opacity:0; }
+}
+
+/* SANJIVNI CHAT PANEL */
+.sai-panel {
+  position: fixed;
+  inset: 0;
+  z-index: 900;
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+  pointer-events: none;
+  padding: 0;
+}
+.sai-panel.open { pointer-events: all; }
+.sai-backdrop {
+  position: absolute; inset: 0;
+  background: rgba(4,6,20,.72);
+  backdrop-filter: blur(12px);
+  opacity: 0;
+  transition: opacity .35s;
+}
+.sai-panel.open .sai-backdrop { opacity: 1; }
+.sai-sheet {
+  position: relative;
+  width: 100%; max-width: 520px;
+  height: 88vh;
+  background: var(--card);
+  border-radius: 28px 28px 0 0;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+  transform: translateY(100%);
+  transition: transform .42s cubic-bezier(.34,1.56,.64,1);
+  border: 1px solid var(--bdr);
+  box-shadow: 0 -8px 60px rgba(106,17,203,.25);
+}
+.sai-panel.open .sai-sheet { transform: translateY(0); }
+
+/* HEADER */
+.sai-hdr {
+  padding: 14px 16px 12px;
+  background: linear-gradient(135deg,#1a0545,#0d1b6e 50%,#0a3a8c);
+  position: relative; overflow: hidden; flex-shrink: 0;
+}
+.sai-hdr::before {
+  content: '';
+  position: absolute; top: -40px; left: -40px;
+  width: 160px; height: 160px;
+  background: radial-gradient(circle, rgba(106,17,203,.4) 0%, transparent 70%);
+}
+.sai-hdr::after {
+  content: '';
+  position: absolute; bottom: -30px; right: -20px;
+  width: 120px; height: 120px;
+  background: radial-gradient(circle, rgba(37,117,252,.35) 0%, transparent 70%);
+}
+.sai-hdr-row {
+  display: flex; align-items: center; gap: 12px;
+  position: relative; z-index: 1;
+}
+.sai-avatar {
+  width: 46px; height: 46px; border-radius: 50%;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px; flex-shrink: 0;
+  box-shadow: 0 0 0 3px rgba(255,255,255,.15), 0 0 20px rgba(106,17,203,.6);
+  animation: sai-avatar-glow 3s ease-in-out infinite;
+}
+@keyframes sai-avatar-glow {
+  0%,100% { box-shadow: 0 0 0 3px rgba(255,255,255,.15), 0 0 20px rgba(106,17,203,.6); }
+  50%      { box-shadow: 0 0 0 3px rgba(255,255,255,.25), 0 0 35px rgba(106,17,203,.9); }
+}
+.sai-hdr-info { flex: 1; }
+.sai-hdr-name {
+  font-size: 1.05rem; font-weight: 800; color: #fff;
+  letter-spacing: -.01em;
+  text-shadow: 0 0 20px rgba(200,160,255,.6);
+}
+.sai-hdr-sub {
+  font-size: .67rem; color: rgba(255,255,255,.7);
+  display: flex; align-items: center; gap: 5px;
+}
+.sai-online-dot {
+  width: 7px; height: 7px; border-radius: 50%;
+  background: #4ade80;
+  box-shadow: 0 0 8px #4ade80;
+  animation: blink 1.4s ease-in-out infinite;
+}
+@keyframes blink { 0%,100%{opacity:1} 50%{opacity:.3} }
+.sai-close {
+  width: 34px; height: 34px; border-radius: 50%;
+  background: rgba(255,255,255,.12); border: 1px solid rgba(255,255,255,.2);
+  color: #fff; display: flex; align-items: center; justify-content: center;
+  font-size: 14px; cursor: pointer; flex-shrink: 0;
+  transition: background .2s, transform .2s;
+  position: relative; z-index: 1;
+}
+.sai-close:hover { background: rgba(255,255,255,.22); transform: rotate(90deg); }
+
+/* PARTICLES in header */
+.sai-particles {
+  position: absolute; inset: 0; overflow: hidden; pointer-events: none; z-index: 0;
+}
+.sai-p {
+  position: absolute; border-radius: 50%;
+  background: rgba(255,255,255,.15);
+  animation: sai-drift linear infinite;
+}
+@keyframes sai-drift {
+  from { transform: translateY(100%) scale(0); opacity: 0; }
+  10%  { opacity: 1; }
+  90%  { opacity: .5; }
+  to   { transform: translateY(-200%) scale(1.5); opacity: 0; }
+}
+
+/* MESSAGES */
+.sai-msgs {
+  flex: 1; overflow-y: auto; padding: 14px 12px;
+  display: flex; flex-direction: column; gap: 10px;
+  scroll-behavior: smooth;
+}
+.sai-msgs::-webkit-scrollbar { width: 3px; }
+.sai-msgs::-webkit-scrollbar-thumb { background: var(--pll); border-radius: 3px; }
+
+.sai-msg {
+  display: flex; gap: 8px; align-items: flex-end;
+  animation: sai-msg-in .35s cubic-bezier(.34,1.56,.64,1) both;
+}
+@keyframes sai-msg-in {
+  from { opacity: 0; transform: translateY(16px) scale(.92); }
+  to   { opacity: 1; transform: none; }
+}
+.sai-msg.user { flex-direction: row-reverse; }
+
+.sai-msg-av {
+  width: 28px; height: 28px; border-radius: 50%; flex-shrink: 0;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  display: flex; align-items: center; justify-content: center; font-size: 13px;
+  box-shadow: 0 2px 10px rgba(106,17,203,.4);
+}
+.sai-msg.user .sai-msg-av {
+  background: linear-gradient(135deg,var(--s),var(--sl));
+  box-shadow: 0 2px 10px rgba(0,137,123,.4);
+}
+
+.sai-bubble {
+  max-width: 80%;
+  padding: 10px 14px;
+  border-radius: 18px 18px 18px 4px;
+  font-size: .83rem;
+  line-height: 1.55;
+  color: var(--txt);
+  background: var(--bg2);
+  border: 1px solid var(--bdr);
+  box-shadow: 0 2px 12px rgba(0,0,0,.06);
+}
+.sai-msg.user .sai-bubble {
+  border-radius: 18px 18px 4px 18px;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  color: #fff; border: none;
+  box-shadow: 0 4px 18px rgba(106,17,203,.35);
+}
+
+.sai-typing {
+  display: flex; gap: 5px; align-items: center; padding: 12px 16px;
+}
+.sai-dot {
+  width: 8px; height: 8px; border-radius: 50%;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  animation: sai-bounce .8s ease-in-out infinite;
+}
+.sai-dot:nth-child(2) { animation-delay: .15s; }
+.sai-dot:nth-child(3) { animation-delay: .3s; }
+@keyframes sai-bounce {
+  0%,100% { transform: translateY(0); opacity:.6; }
+  50%      { transform: translateY(-8px); opacity:1; }
+}
+
+/* INPUT BAR */
+.sai-input-bar {
+  padding: 10px 12px;
+  display: flex; gap: 8px; align-items: flex-end;
+  border-top: 1px solid var(--bdr);
+  background: var(--card);
+  flex-shrink: 0;
+}
+.sai-textarea {
+  flex: 1; border: 1.5px solid var(--bdr);
+  border-radius: 22px; padding: 10px 15px;
+  font-size: .85rem; font-family: inherit;
+  background: var(--bg2); color: var(--txt);
+  outline: none; resize: none; max-height: 120px;
+  transition: border-color .2s, box-shadow .2s;
+  line-height: 1.4;
+}
+.sai-textarea:focus { border-color: #6a11cb; box-shadow: 0 0 0 4px rgba(106,17,203,.1); }
+.sai-textarea::placeholder { color: var(--muted); }
+.sai-send {
+  width: 44px; height: 44px; border-radius: 50%;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  border: none; color: #fff;
+  display: flex; align-items: center; justify-content: center; font-size: 17px;
+  cursor: pointer; flex-shrink: 0;
+  box-shadow: 0 4px 18px rgba(106,17,203,.45);
+  transition: transform .2s, box-shadow .2s;
+}
+.sai-send:hover { transform: scale(1.08); box-shadow: 0 6px 24px rgba(106,17,203,.6); }
+.sai-send:active { transform: scale(.9); }
+.sai-send:disabled { opacity: .5; cursor: not-allowed; transform: none; }
+
+/* QUICK CHIPS */
+.sai-chips {
+  display: flex; gap: 7px; flex-wrap: nowrap;
+  overflow-x: auto; padding: 6px 12px 2px;
+  flex-shrink: 0;
+  scrollbar-width: none;
+}
+.sai-chips::-webkit-scrollbar { display: none; }
+.sai-chip {
+  white-space: nowrap; padding: 6px 14px;
+  border-radius: 50px; font-size: .72rem; font-weight: 600;
+  border: 1.5px solid rgba(106,17,203,.3);
+  background: rgba(106,17,203,.06);
+  color: #6a11cb; cursor: pointer;
+  transition: all .22s;
+  flex-shrink: 0;
+}
+body.dark .sai-chip { color: #b388ff; border-color: rgba(179,136,255,.3); background: rgba(106,17,203,.12); }
+.sai-chip:hover { background: linear-gradient(135deg,#6a11cb,#2575fc); color: #fff; border-color: transparent; transform: translateY(-2px); }
+
+/* MEDICINE HOLD OVERLAY */
+.sai-med-ov {
+  position: fixed; inset: 0; z-index: 950;
+  background: rgba(4,6,20,.82);
+  backdrop-filter: blur(16px);
+  display: flex; align-items: flex-end;
+  opacity: 0; pointer-events: none;
+  transition: opacity .3s;
+}
+.sai-med-ov.open { opacity: 1; pointer-events: all; }
+.sai-med-sheet {
+  width: 100%; max-width: 520px; margin: 0 auto;
+  background: var(--card);
+  border-radius: 28px 28px 0 0;
+  padding: 20px;
+  transform: translateY(100%);
+  transition: transform .4s cubic-bezier(.34,1.56,.64,1);
+  border: 1px solid var(--bdr);
+  max-height: 85vh; overflow-y: auto;
+}
+.sai-med-ov.open .sai-med-sheet { transform: translateY(0); }
+.sai-med-badge {
+  display: inline-flex; align-items: center; gap: 7px;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  color: #fff; border-radius: 50px; padding: 5px 14px;
+  font-size: .73rem; font-weight: 700; margin-bottom: 14px;
+  box-shadow: 0 4px 18px rgba(106,17,203,.4);
+}
+.sai-med-nm {
+  font-size: 1.15rem; font-weight: 900; margin-bottom: 4px;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+}
+.sai-med-pr {
+  font-size: 1rem; font-weight: 800; color: var(--s); margin-bottom: 14px;
+}
+.sai-med-content {
+  background: linear-gradient(135deg,rgba(106,17,203,.04),rgba(37,117,252,.04));
+  border: 1px solid rgba(106,17,203,.15);
+  border-radius: 16px; padding: 16px;
+  font-size: .85rem; line-height: 1.7; color: var(--txt);
+  min-height: 80px;
+}
+.sai-med-loading {
+  display: flex; flex-direction: column; align-items: center;
+  gap: 12px; padding: 24px 0;
+}
+.sai-orb {
+  width: 50px; height: 50px; border-radius: 50%;
+  background: linear-gradient(135deg,#6a11cb,#2575fc);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 22px;
+  box-shadow: 0 0 0 0 rgba(106,17,203,.5);
+  animation: sai-orb-pulse 1.2s ease-in-out infinite;
+}
+@keyframes sai-orb-pulse {
+  0%,100% { box-shadow: 0 0 0 0 rgba(106,17,203,.5); transform: scale(1); }
+  50%      { box-shadow: 0 0 0 18px rgba(106,17,203,.0); transform: scale(1.1); }
+}
+.sai-med-loading p { font-size: .8rem; color: var(--muted); font-weight: 600; animation: sai-blink-txt 1.4s ease-in-out infinite; }
+@keyframes sai-blink-txt { 0%,100%{opacity:1} 50%{opacity:.4} }
+.sai-hold-hint {
+  position: absolute; top: 50%; left: 50%; transform: translate(-50%,-50%);
+  background: rgba(106,17,203,.92); color: #fff;
+  border-radius: 12px; padding: 8px 16px;
+  font-size: .75rem; font-weight: 700; pointer-events: none; z-index: 10;
+  white-space: nowrap; opacity: 0;
+  transition: opacity .2s;
+  box-shadow: 0 4px 18px rgba(106,17,203,.5);
+}
+.med-card { position: relative; }
+.med-card.holding::after {
+  content: '🔮 Sanjivni AI...';
+  position: absolute; inset: 0; border-radius: var(--r);
+  background: linear-gradient(135deg,rgba(106,17,203,.85),rgba(37,117,252,.85));
+  display: flex; align-items: center; justify-content: center;
+  color: #fff; font-weight: 800; font-size: .82rem;
+  animation: sai-hold-fill 0.8s linear forwards;
+  border: 2px solid rgba(255,255,255,.3);
+}
+@keyframes sai-hold-fill {
+  from { opacity: 0; } to { opacity: 1; }
+}
+.med-card:active { transform: scale(.96); }
+</style>
+
+<!-- Sanjivni AI button moved to header -->
+
+<!-- Sanjivni AI Chat Panel -->
+<div class="sai-panel" id="saiPanel">
+  <div class="sai-backdrop" onclick="closeSanjivni()"></div>
+  <div class="sai-sheet">
+    <div class="sai-hdr">
+      <div class="sai-particles" id="saiParticles"></div>
+      <div class="sai-hdr-row">
+        <div class="sai-avatar">🔮</div>
+        <div class="sai-hdr-info">
+          <div class="sai-hdr-name">Sanjivni AI</div>
+          <div class="sai-hdr-sub">
+            <span class="sai-online-dot"></span>
+            <span>AI Medical Assistant • Hindi &amp; English</span>
+          </div>
+        </div>
+        <button class="sai-close" onclick="closeSanjivni()"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+    </div>
+
+    <div class="sai-chips" id="saiChips">
+      <div class="sai-chip" onclick="saiChipClick(this)">💊 Paracetamol kya hai?</div>
+      <div class="sai-chip" onclick="saiChipClick(this)">🤒 Bukhaar mein kya karein?</div>
+      <div class="sai-chip" onclick="saiChipClick(this)">🩺 BP control kaise karein?</div>
+      <div class="sai-chip" onclick="saiChipClick(this)">😷 Sardi-Khansi ka ilaaj?</div>
+      <div class="sai-chip" onclick="saiChipClick(this)">💉 Vitamin D ki kami?</div>
+      <div class="sai-chip" onclick="saiChipClick(this)">🫀 Dil ki bimari?</div>
+    </div>
+
+    <div class="sai-msgs" id="saiMsgs"></div>
+
+    <div class="sai-input-bar">
+      <textarea class="sai-textarea" id="saiInput" rows="1"
+        placeholder="Apni problem ya medicine ke baare mein puchein..."
+        onkeydown="saiKeyDown(event)"
+        oninput="this.style.height='auto';this.style.height=Math.min(this.scrollHeight,120)+'px'"></textarea>
+      <button class="sai-send" id="saiSendBtn" onclick="saiSend()">
+        <i class="fa-solid fa-paper-plane"></i>
+      </button>
+    </div>
+  </div>
+</div>
+
+<!-- Medicine AI Detail Sheet -->
+<div class="sai-med-ov" id="saiMedOv" onclick="closeMedAI()">
+  <div class="sai-med-sheet" onclick="event.stopPropagation()">
+    <div class="sai-med-badge">🔮 Sanjivni AI — Hindi Detail</div>
+    <div class="sai-med-nm" id="saiMedNm">Medicine Name</div>
+    <div class="sai-med-pr" id="saiMedPr">₹0</div>
+    <div class="sai-med-content" id="saiMedContent">
+      <div class="sai-med-loading">
+        <div class="sai-orb">🔮</div>
+        <p>Sanjivni AI soch rahi hai...</p>
+      </div>
+    </div>
+    <button class="btn btn-p btn-full" style="margin-top:16px;background:linear-gradient(135deg,#6a11cb,#2575fc);box-shadow:0 4px 18px rgba(106,17,203,.4)" onclick="closeMedAI()">
+      <i class="fa-solid fa-check"></i> Band Karein
+    </button>
+  </div>
+</div>
+
+<script>
+/* ================================================
+   SANJIVNI AI — CORE (Local AI — No CORS Issues)
+   ================================================ */
+
+/* ---- Smart Local Medical AI ---- */
+const SAI_KB = {
+  medicines: {
+    "paracetamol": {
+      kya: "Paracetamol ek dard-niwarak aur bukhaar utarne wali common dawai hai.",
+      use: "Sar dard, bukhaar, dant dard, periods dard, body pain.",
+      dose: "Adults: 500mg-1000mg, din mein 3-4 baar. Khane ke baad lein.",
+      side: "Zyada dose se liver damage. Warna generally safe hai.",
+      savdhan: "Sharab ke saath mat lein. Liver bimari ho toh doctor se puchein.",
+      ghar: "Bukhaar mein paani zyada piyein, rest karein, aur tablet lein.",
+      doctor: "3 din baad bhi bukhaar na jaye, ya 102F se zyada ho toh doctor ke paas jaayein."
+    },
+    "azithromycin": {
+      kya: "Azithromycin ek antibiotic hai jo bacteria se infections khatam karta hai.",
+      use: "Gale ki infection, kaan dard, chest infection, typhoid, skin infection.",
+      dose: "500mg, roz ek baar, 3-5 din tak. Khane ke baad ya pehle le sakte hain.",
+      side: "Pet dard, dast, ulti ho sakti hai.",
+      savdhan: "Sirf doctor ki salah pe lein. Poora course complete karein.",
+      ghar: "Paani zyada piyein, dahi khayein probiotics ke liye.",
+      doctor: "Chehra sujan, saas mein takleef aaye - turant doctor ke paas jaayein."
+    },
+    "ors": {
+      kya: "ORS (Oral Rehydration Salts) body mein paani aur namak ki kami poori karta hai.",
+      use: "Dast, ulti, dehydration, heatstroke mein diya jaata hai.",
+      dose: "1 sachet 1 litre paani mein ghola ke, thoda thoda pilate rahein.",
+      side: "Koi nuksaan nahi. Bilkul safe hai sab ke liye.",
+      savdhan: "Sachet ke anusaar hi banayein. Zyada namak wala paani mat banayein.",
+      ghar: "Naariyal paani, chawal ka maand bhi faydemand hai.",
+      doctor: "Dast mein khoon aaye, ya 24 ghante mein sudhaar na ho, doctor ke paas jaayein."
+    },
+    "amoxicillin": {
+      kya: "Amoxicillin ek broad-spectrum antibiotic hai jo kai tarah ke infections khatam karta hai.",
+      use: "Ear infection, throat infection, UTI, skin infection, pneumonia.",
+      dose: "250mg-500mg, din mein 3 baar, 5-7 din tak. Khane ke baad lein.",
+      side: "Skin rash, dast, pet dard. Penicillin allergy waalon ko nahi lena chahiye.",
+      savdhan: "Allergic reaction pe turant band karein. Doctor ke bina mat lein.",
+      ghar: "Dahi khayein gut ke liye. Poora course complete karein.",
+      doctor: "Rash, saas mein takleef, chehra sujan - emergency mein jaayein."
+    }
+  }
+};
+
+
+function saiLocalAnswer(question) {
+  const q = (question||'').toLowerCase();
+
+  // Medicine knowledge
+  for (const [key, med] of Object.entries(SAI_KB.medicines)) {
+    if (q.includes(key)) {
+      return "💊 <b>" + key.charAt(0).toUpperCase()+key.slice(1) + " — Poori Jankari:<\/b><br><br>" +
+        "📋 <b>Kya hai?<\/b><br>" + med.kya + "<br><br>" +
+        "🎯 <b>Kisliye use hoti hai?<\/b><br>" + med.use + "<br><br>" +
+        "📏 <b>Dose:<\/b><br>" + med.dose + "<br><br>" +
+        "⚠️ <b>Side Effects:<\/b><br>" + med.side + "<br><br>" +
+        "🚫 <b>Savdhani:<\/b><br>" + med.savdhan + "<br><br>" +
+        "🏠 <b>Ghar pe istemal:<\/b><br>" + med.ghar + "<br><br>" +
+        "👨‍⚕️ <b>Doctor kab zaroor:<\/b><br>" + med.doctor + "<br><br>" +
+        "💚 Sehat hi sabse bada dhan hai!";
+    }
+  }
+
+  // Symptoms
+  if (q.includes('bukhaar') || q.includes('bukhar') || q.includes('fever'))
+    return "🌡️ <b>Bukhaar mein kya karein:<\/b><br><br>• Paracetamol 500mg lein, din mein 3 baar<br>• Thanda paani ki patty maathey pe<br>• Paani, nimbu paani zyada piyein<br>• Aaram karein, halka khana khayein<br><br>⚠️ <b>Doctor ke paas jaayein agar:<\/b><br>• 102°F se zyada bukhaar<br>• 3 din se zyada rahe<br>• Bacche ko 100.4°F se zyada<br><br>💚 Sehat hi sabse bada dhan hai!";
+
+  if (q.includes('sardi') || q.includes('khansi') || q.includes('naak') || q.includes('cold'))
+    return "🤧 <b>Sardi-Khansi ka ilaaj:<\/b><br><br>• Adrak tulsi kali mirch wali chai piyein<br>• Haldi wala doodh raat ko piyein<br>• Garam paani se gargle karein<br>• Naak bandh ho toh bhap lein<br>• Cetirizine 10mg naak ke liye<br><br>⚠️ <b>Doctor kab:<\/b><br>• 7 din se zyada ho<br>• Teez bukhaar bhi aaye<br>• Khansi mein khoon aaye<br><br>💚 Aaram aur garam cheezein hi sabse achha ilaaj!";
+
+  if (q.includes('bp') || q.includes('blood pressure') || q.includes('pressure'))
+    return "❤️ <b>Blood Pressure Control:<\/b><br><br>• Namak kam khayein<br>• Roz 30 min walk karein<br>• Tanaav kam karein<br>• Sharaab aur cigarette bandh karein<br>• Lahsun, palak, kela khayein<br>• Roz BP check karein<br><br>⚠️ BP 140/90 se zyada ho toh doctor zaroor milein<br><br>💚 Healthy life, healthy BP!";
+
+  if (q.includes('pet') || q.includes('gas') || q.includes('acidity') || q.includes('ulti') || q.includes('dast'))
+    return "🫃 <b>Pet Dard / Gas / Acidity:<\/b><br><br>• Thoda thoda khayein, zyada mat khayein<br>• Antacid (Gelusil/ENO) lein<br>• Heeng ka paani pet dard mein<br>• Ajwain ka paani gas mein<br>• Teekha masaledaar avoid karein<br><br>⚠️ Dard teez aur lagatar ho, ya dast mein khoon aaye toh doctor<br><br>💚 Sahi khana sahi sehat!";
+
+  if (q.includes('sar') || q.includes('headache') || q.includes('sir') || q.includes('dard'))
+    return "🧠 <b>Sar Dard ka ilaaj:<\/b><br><br>• Paracetamol ya Ibuprofen lein<br>• Aankhein band karke aaram karein<br>• Paani piyein — dehydration se sar dard hota hai<br>• Pudina tel se maथे ki malish<br>• Adrak ki chai piyein<br><br>⚠️ Achanak teez dard, aankhon mein dhundhlaahat, chakkar — turant doctor<br><br>💚 Neend poori lena bhi zaroori!";
+
+  if (q.includes('sugar') || q.includes('diabetes') || q.includes('madhumeh'))
+    return "🩸 <b>Diabetes / Blood Sugar:<\/b><br><br>• Meethi cheezein band karein<br>• Roz 30 min walk karein<br>• Chote chote meal lein<br>• Brown rice, daliya, sabziyan khayein<br>• Karela ka juice faydemand<br>• Methi ka paani raat bhar bhigoke<br><br>⚠️ Doctor ki salah aur dawai zaroor lein!<br><br>💚 Sehat hi sabse bada dhan hai!";
+
+  if (q.includes('vitamin') || q.includes('calcium') || q.includes('iron') || q.includes('kami'))
+    return "💉 <b>Vitamin aur Minerals:<\/b><br><br><b>Vitamin D:<\/b> Dhoop mein 15-20 min, doodh dahi eggs<br><b>Iron:<\/b> Palak, chane, rajma — nimbu paani ke saath<br><b>Calcium:<\/b> Doodh, dahi, paneer, ragi<br><br>Doctor se test karwa ke supplement lein<br><br>💚 Balanced diet sabse zaroori!";
+
+  if (q.includes('dil') || q.includes('heart') || q.includes('chest') || q.includes('seene'))
+    return "🫀 <b>Dil ki Sehat:<\/b><br><br>• Oily junk food avoid karein<br>• Roz exercise karein<br>• Cigarette sharab bilkul bandh<br>• Tanaav kam karein<br><br>🚨 <b>EMERGENCY — 112 call karein agar:<\/b><br>• Seene mein teez dard<br>• Haath ya jaad mein dard<br>• Saas mein takleef<br>• Chakkar aur pesina<br><br>💚 Healthy dil, happy zindagi!";
+
+  // Default
+  return "🔮 <b>Sanjivni AI — Aapka Medical Dost!<\/b><br><br>Main in topics pe help kar sakta hoon:<br><br>• 💊 Medicines — Paracetamol, Azithromycin, ORS, Amoxicillin<br>• 🤒 Bukhaar, Sardi-Khansi<br>• ❤️ BP control<br>• 🫃 Pet dard, Gas, Acidity<br>• 🧠 Sar dard<br>• 🩸 Diabetes<br>• 💉 Vitamins<br>• 🫀 Dil ki sehat<br><br>Saaf sawal puchein jaise:<br><i>Paracetamol kya hoti hai?<\/i><br><i>Bukhaar mein kya karein?<\/i><br><br>💚 Sehat hi sabse bada dhan hai!";
+}
+
+
+let saiMessages = [];
+let saiTyping = false;
+
+function openSanjivni() {
+  const panel = document.getElementById('saiPanel');
+  panel.classList.add('open');
+  document.body.style.overflow = 'hidden';
+  if (saiMessages.length === 0) {
+    saiAddMsg('bot', '🙏 **Namaste!** Main **Sanjivni AI** hoon — aapka personal medical assistant!\n\nMujhse medicines, health problems, ya koi bhi medical sawal puchein. Main Hindi mein jawab dunga! 💊✨\n\n*Kya jaanna chahte hain aap?*');
+  }
+  spawnParticles();
+  setTimeout(() => document.getElementById('saiInput').focus(), 400);
+}
+
+function closeSanjivni() {
+  document.getElementById('saiPanel').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
+function saiChipClick(el) {
+  const q = el.textContent.replace(/^[^\w\s]+\s*/,'').trim();
+  document.getElementById('saiInput').value = q;
+  saiSend();
+}
+
+function saiKeyDown(e) {
+  if (e.key === 'Enter' && !e.shiftKey) { e.preventDefault(); saiSend(); }
+}
+
+async function saiSend() {
+  const inp = document.getElementById('saiInput');
+  const msg = inp.value.trim();
+  if (!msg || saiTyping) return;
+  inp.value = ''; inp.style.height = 'auto';
+  saiAddMsg('user', msg);
+  saiMessages.push({ role: 'user', content: msg });
+  await saiGetReply(msg);
+}
+
+function saiAddMsg(role, text) {
+  const msgs = document.getElementById('saiMsgs');
+  const div = document.createElement('div');
+  div.className = 'sai-msg ' + (role === 'user' ? 'user' : '');
+  const av = '<div class="sai-msg-av">' + (role === 'user' ? '👤' : '🔮') + '<\/div>';
+  const bDiv = document.createElement('div');
+  bDiv.className = 'sai-bubble';
+  if (role === 'user') {
+    bDiv.textContent = text;
+  } else {
+    bDiv.innerHTML = text;
+  }
+  if (role === 'user') {
+    div.innerHTML = av;
+    div.insertAdjacentHTML('afterbegin', bDiv.outerHTML);
+  } else {
+    div.innerHTML = av;
+    div.appendChild(bDiv);
+  }
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+
+function saiFormat(text) {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1<\/strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1<\/em>')
+    .replace(/^[-•]\s+(.+)$/gm, '<span style="display:block;padding-left:12px;margin:2px 0">• $1<\/span>')
+    .replace(/\n/g, '<br>');
+}
+
+function saiShowTyping() {
+  const msgs = document.getElementById('saiMsgs');
+  const div = document.createElement('div');
+  div.className = 'sai-msg'; div.id = 'saiTypingEl';
+  div.innerHTML = `<div class="sai-msg-av">🔮<\/div>
+    <div class="sai-bubble" style="padding:10px 16px">
+      <div class="sai-typing">
+        <div class="sai-dot"><\/div>
+        <div class="sai-dot"><\/div>
+        <div class="sai-dot"><\/div>
+      <\/div>
+    <\/div>`;
+  msgs.appendChild(div);
+  msgs.scrollTop = msgs.scrollHeight;
+}
+
+function saiRemoveTyping() {
+  const el = document.getElementById('saiTypingEl');
+  if (el) el.remove();
+}
+
+async function saiGetReply(userMsg) {
+  saiTyping = true;
+  document.getElementById('saiSendBtn').disabled = true;
+  saiShowTyping();
+  
+  // Simulate thinking delay for natural feel
+  await new Promise(r => setTimeout(r, 800 + Math.random() * 600));
+  
+  saiRemoveTyping();
+  const reply = saiLocalAnswer(userMsg || saiMessages[saiMessages.length-1]?.content || '');
+  saiAddMsg('bot', reply);
+  saiMessages.push({ role: 'assistant', content: reply });
+  
+  saiTyping = false;
+  document.getElementById('saiSendBtn').disabled = false;
+}
+
+/* HEADER PARTICLES */
+function spawnParticles() {
+  const cont = document.getElementById('saiParticles');
+  if (!cont || cont.children.length > 8) return;
+  for (let i = 0; i < 8; i++) {
+    const p = document.createElement('div');
+    p.className = 'sai-p';
+    const size = 4 + Math.random() * 10;
+    p.style.cssText = `
+      width:${size}px; height:${size}px;
+      left:${Math.random()*100}%;
+      animation-duration:${3+Math.random()*4}s;
+      animation-delay:${Math.random()*3}s;
+    `;
+    cont.appendChild(p);
+  }
+}
+
+/* ================================================
+   MEDICINE HOLD — SANJIVNI AI DETAIL
+   ================================================ */
+let _holdTimer = null;
+let _medAIOpen = false;
+
+let _holdStartY = 0;
+let _holdStartX = 0;
+let _holdMoved = false;
+
+function startHoldById(encodedNm, pr, card, event) {
+  cancelHold(card);
+  _holdStartY = event ? event.clientY : 0;
+  _holdStartX = event ? event.clientX : 0;
+  _holdMoved = false;
+  card.classList.add('holding');
+  _holdTimer = setTimeout(() => {
+    if (_holdMoved) { card.classList.remove('holding'); return; }
+    card.classList.remove('holding');
+    const nm = decodeURIComponent(encodedNm);
+    openMedAI(nm, 'Rs '+pr);
+  }, 800);
+}
+
+function checkScrollCancel(card, event) {
+  if (!event) return;
+  const dy = Math.abs(event.clientY - _holdStartY);
+  const dx = Math.abs(event.clientX - _holdStartX);
+  // Agar 8px se zyada move ho toh scroll hai, hold cancel karo
+  if (dy > 8 || dx > 8) {
+    _holdMoved = true;
+    cancelHold(card);
+  }
+}
+
+function openMedById(event, encodedNm, pr) {
+  event.preventDefault();
+  const nm = decodeURIComponent(encodedNm);
+  openMedAI(nm, 'Rs '+pr);
+}
+
+function startHold(medName, medPr, card) {
+  cancelHold(card);
+  card.classList.add('holding');
+  _holdTimer = setTimeout(() => {
+    card.classList.remove('holding');
+    openMedAI(medName, medPr);
+  }, 800);
+}
+
+function cancelHold(card) {
+  clearTimeout(_holdTimer);
+  card && card.classList.remove('holding');
+}
+
+function getMedAIDetail(medName) {
+  const q = (medName||'').toLowerCase();
+  for (const [key, med] of Object.entries(SAI_KB.medicines)) {
+    if (q.includes(key)) {
+      return "💊 <b>Kya hai?<\/b><br>" + med.kya + "<br><br>" +
+        "🎯 <b>Kisliye use hoti hai?<\/b><br>" + med.use + "<br><br>" +
+        "📏 <b>Dose:<\/b><br>" + med.dose + "<br><br>" +
+        "⚠️ <b>Side Effects:<\/b><br>" + med.side + "<br><br>" +
+        "🚫 <b>Savdhani:<\/b><br>" + med.savdhan + "<br><br>" +
+        "🏠 <b>Ghar pe istemal:<\/b><br>" + med.ghar + "<br><br>" +
+        "👨‍⚕️ <b>Doctor kab zaroor:<\/b><br>" + med.doctor + "<br><br>" +
+        "💚 Sehat hi sabse bada dhan hai!";
+    }
+  }
+  return "💊 <b>" + medName + " — Jankari:<\/b><br><br>Yeh dawai hamare database mein update ho rahi hai.<br><br>• 🏥 Clinic mein aake pooch lein<br>• 👨‍⚕️ Doctor se salah zaroor lein<br>• 📋 Packet pe liki info padhen<br>• ⚠️ Bina doctor ke koi dawai na lein<br><br>💚 Aapki sehat humara dhyan hai!";
+}
+
+
+async function openMedAI(medName, medPr) {
+  if (_medAIOpen) return;
+  _medAIOpen = true;
+  document.getElementById('saiMedNm').textContent = medName;
+  document.getElementById('saiMedPr').textContent = medPr;
+  document.getElementById('saiMedContent').innerHTML =
+    '<div class="sai-med-loading"><div class="sai-orb">🔮<\/div><p>Sanjivni AI soch rahi hai...<\/p><\/div>';
+  document.getElementById('saiMedOv').classList.add('open');
+  document.body.style.overflow = 'hidden';
+
+  await new Promise(r => setTimeout(r, 900 + Math.random()*500));
+
+  const detail = getMedAIDetail(medName);
+  document.getElementById('saiMedContent').innerHTML = detail;
+}
+
+
+function closeMedAI() {
+  document.getElementById('saiMedOv').classList.remove('open');
+  document.body.style.overflow = '';
+  _medAIOpen = false;
+}
+
+</script>
+</body>
+</html>
